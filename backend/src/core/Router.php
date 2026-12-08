@@ -20,7 +20,7 @@ class Router
     {
         // TODO: πρόσθεσε στο $this->routes έναν πίνακα με τα τρία στοιχεία
         //       (υπόδειξη: $this->routes[] = [...]; το [] σημαίνει «βάλε στο τέλος»)
-        $this->routes[]=[$method, $path, $handler];
+        $this->routes[] = ['method' => $method, 'path' => $path, 'handler' => $handler];
     }
 
     /**
@@ -38,7 +38,7 @@ class Router
                 return $route['handler']($request);
             }
         }
-        Response::json($route, 404);
+        return Response::json(['message' => 'Δεν βρέθηκε.'], 404);
         // TODO: αν φτάσαμε εδώ, δεν ταίριαξε καμία: επίστρεψε Response::json(..., 404)
     }
 }
