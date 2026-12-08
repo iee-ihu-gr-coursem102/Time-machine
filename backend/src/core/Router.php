@@ -53,6 +53,6 @@ class Router
         }
 
         // Αν φτάσαμε εδώ, καμία διεύθυνση δεν ταίριαξε
-        return Response::json(['message' => 'Δεν βρέθηκε.'], 404);
+        throw new ApiError(404, 'Δεν βρέθηκε.');
     }
 }

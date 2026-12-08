@@ -1,8 +1,5 @@
 <?php
-require __DIR__ . '/../src/core/Request.php';
-require __DIR__ . '/../src/core/Response.php';
-require __DIR__ . '/../src/core/Router.php';
-
+require __DIR__ . '/../src/start.php';
 
 $router = new Router();
 $router->add('GET', '/api/ping', function (Request $request) {
@@ -17,6 +14,6 @@ $router->add('GET', '/api/games/{code}', function (Request $request) {
     return Response::json(['code' => $request->param('code')]);
 });
 
-$request = Request::fromBrowser();
-$response = $router->dispatch($request);
+$app = new App($router);
+$response = $app->handle(Request::fromBrowser());
 $response->send();
