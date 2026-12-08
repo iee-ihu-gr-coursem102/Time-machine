@@ -10,6 +10,7 @@ class Request
 {
     private string $method;
     private string $path;
+    private array $params = [];
 
     public function __construct(string $method, string $path)
     {
@@ -41,5 +42,15 @@ class Request
     public function path(): string
     {
         return $this->path;
+    }
+
+    public function setParams(array $params): void
+    {
+        $this->params = $params;
+    }
+
+    public function param(string $name): string
+    {
+        return $this->params[$name];
     }
 }

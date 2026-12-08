@@ -18,8 +18,6 @@ class Router
      */
     public function add(string $method, string $path, callable $handler): void
     {
-        // TODO: πρόσθεσε στο $this->routes έναν πίνακα με τα τρία στοιχεία
-        //       (υπόδειξη: $this->routes[] = [...]; το [] σημαίνει «βάλε στο τέλος»)
         $this->routes[] = ['method' => $method, 'path' => $path, 'handler' => $handler];
     }
 
@@ -29,16 +27,32 @@ class Router
      */
     public function dispatch(Request $request): Response
     {
-        // TODO: για κάθε $route μέσα στο $this->routes (foreach):
-        //         αν η μέθοδος ΚΑΙ η διαδρομή ταιριάζουν με του $request,
-        //         κάλεσε τον handler με το $request και ΕΠΙΣΤΡΕΨΕ αυτό που δίνει
-        //         (υπόδειξη: $route['handler']($request))
-        foreach($this->routes as $route){
-            if($route['method']===$request->method() && $route['path']===$request->path()){
+        foreach ($this->routes as $route) {
+            // Η μέθοδος πρέπει να είναι ίδια (GET με GET, POST με POST).
+            // Αν δεν είναι, το continue πηγαίνει κατευθείαν στην επόμενη διεύθυνση.
+            if ($route['method'] !== $request->method()) {
+                continue;
+            }
+
+            // Μετατρέπουμε τη διεύθυνση σε «πρότυπο» (regular expression):
+            //   '/api/games/{code}'  γίνεται  '#^/api/games/(?P<code>[^/]+)$#'
+            // Δηλαδή: στη θέση του {code} δέξου οτιδήποτε μέχρι την επόμενη '/'
+            // και κράτα το με το όνομα 'code'.
+            $pattern = '#^' . preg_replace('#\{(\w+)\}#', '(?P<$1>[^/]+)', $route['path']) . '$#';
+
+            // Ταιριάζει η διαδρομή του αιτήματος στο πρότυπο;
+            // Αν ναι, το preg_match επιστρέφει 1 και γεμίζει το $matches.
+            if (preg_match($pattern, $request->path(), $matches) === 1) {
+                // Το $matches έχει και αριθμημένα κλειδιά (0, 1...) και ονόματα ('code').
+                // Κρατάμε μόνο τα ονόματα: ['code' => 'ABC123']
+                $params = array_filter($matches, 'is_string', ARRAY_FILTER_USE_KEY);
+
+                $request->setParams($params);
                 return $route['handler']($request);
             }
         }
+
+        // Αν φτάσαμε εδώ, καμία διεύθυνση δεν ταίριαξε
         return Response::json(['message' => 'Δεν βρέθηκε.'], 404);
-        // TODO: αν φτάσαμε εδώ, δεν ταίριαξε καμία: επίστρεψε Response::json(..., 404)
     }
 }

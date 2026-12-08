@@ -13,6 +13,10 @@ $router->add('GET', '/api/time', function (Request $request) {
     return Response::json(['time' => date('H:i:s')]);
 });
 
+$router->add('GET', '/api/games/{code}', function (Request $request) {
+    return Response::json(['code' => $request->param('code')]);
+});
+
 $request = Request::fromBrowser();
 $response = $router->dispatch($request);
 $response->send();
