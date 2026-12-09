@@ -14,6 +14,14 @@ $router->add('GET', '/api/games/{code}', function (Request $request) {
     return Response::json(['code' => $request->param('code')]);
 });
 
+$router->add('GET', '/api/games/{code}/check', function (Request $request) {
+    $code = $request->param('code');
+
+    if (strlen($code) !== 6) {
+        throw new ApiError(422, 'Ο κωδικός πρέπει να έχει 6 χαρακτήρες.');
+    }
+    return Response::json(['code' => $code, 'valid' => true]);
+});
 $app = new App($router);
 $response = $app->handle(Request::fromBrowser());
 $response->send();

@@ -26,10 +26,6 @@ class Request
     {
         $method = $_SERVER['REQUEST_METHOD'];
 
-        //περνουμε τη διευθυνση που ζητησε ο browser
-        //  $uri = $_SERVER['REQUEST_URI'];
-        //κραταμε μονο το path
-        //  $path = parse_url($uri, PHP_URL_PATH);
         // Η διαδρομή χωρίς το "?...". Το rawurldecode μετατρέπει π.χ. το %7E σε ~
         $path = rawurldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
 
