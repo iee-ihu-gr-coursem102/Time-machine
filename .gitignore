@@ -1,21 +1,21 @@
-# Secrets
+# Ρυθμίσεις με κωδικούς: ΠΟΤΕ στο GitHub
 .env
-.env.*
-!.env.example
+backend/.env
 
-# Dependencies / builds
-node_modules/
-dist/
-build/
-__pycache__/
-*.pyc
-venv/
-.venv/
-target/
+# Logs και φωτογραφίες: παράγονται στον server (κρατάμε μόνο τα .gitkeep)
+backend/storage/logs/*
+backend/storage/photos/*
+!backend/storage/**/.gitkeep
 
-# IDE / OS
-.idea/
+# Εξαρτήσεις: τις κατεβάζει ο καθένας με composer / npm
+backend/vendor/
+frontend/node_modules/
+
+# Το build του React: φτιάχνεται με npm run build και ανεβαίνει χωριστά
+frontend/dist/
+
+# Αρχεία του editor και του λειτουργικού
 .vscode/
-*.log
-.DS_Store
+.idea/
 Thumbs.db
+.DS_Store

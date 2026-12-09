@@ -1,0 +1,21 @@
+# Ο «τροχονόμος»: όλο το repo είναι στον server, αλλά φαίνονται μόνο το API και το React.
+RewriteEngine On
+
+# Στο users.iee.ihu.gr: βγάλε το # και βάλε τον δικό σου φάκελο
+# RewriteBase /~ΟΝΟΜΑ/Time-machine/
+
+# 1. Αν έχουμε ήδη στείλει το αίτημα σε μία από τις δύο «πόρτες», σταματάμε εδώ
+RewriteRule ^(backend/public|frontend/dist)/ - [L]
+
+# 2. Κλειδαριές: κρυφά αρχεία (.env, .git...) και εσωτερικοί φάκελοι → 403
+RewriteRule (^|/)\. - [F,L]
+RewriteRule ^(backend|frontend|docs|deploy)(/|$) - [F,L]
+
+# 3. Το API
+RewriteRule ^api/ backend/public/index.php [L]
+
+# 4. Τα αρχεία του React
+RewriteRule ^(assets/.*|favicon\.svg|robots\.txt)$ frontend/dist/$1 [L]
+
+# 5. Όλα τα υπόλοιπα είναι σελίδες του React
+RewriteRule ^ frontend/dist/index.html [L]
