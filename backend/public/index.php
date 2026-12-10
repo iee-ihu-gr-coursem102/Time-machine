@@ -1,7 +1,8 @@
 <?php
 require __DIR__ . '/../src/start.php';
-$config = new Config(__DIR__ . '/../.env');
 
+$config = new Config(__DIR__ . '/../.env');
+$db = new Database($config);
 $router = new Router();
 $router->add('GET', '/api/ping', function (Request $request) {
     return Response::json(['ok' => true]);
