@@ -30,9 +30,6 @@ class Database
         $statement = $this->run($sql, $params);
         $row = $statement->fetch();
         return ($row === false) ? null : $row;
-        // TODO: πάρε ΜΙΑ γραμμή με $statement->fetch()
-        //       Το fetch() επιστρέφει false αν δεν υπάρχει γραμμή· εμείς θέλουμε null.
-        //       (υπόδειξη: $row = ...; return $row === false ? null : $row;)
     }
 
     /**
@@ -40,10 +37,7 @@ class Database
      */
     public function all(string $sql, array $params = []): array
     {
-        // TODO: όπως η one(), αλλά με $statement->fetchAll() (επιστρέφει πάντα πίνακα)
-        $statement = $this->run($sql, $params);
-        $rows = $statement->fetchAll();
-        return ($rows === false) ? null : $rows;
+        return $this->run($sql, $params)->fetchAll();
     }
 
     /**
