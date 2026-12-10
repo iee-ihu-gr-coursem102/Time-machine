@@ -1,6 +1,8 @@
 <?php
 require __DIR__ . '/../src/start.php';
 
+$config = new Config(__DIR__ . '/../.env');
+$db = new Database($config);
 $router = new Router();
 $router->add('GET', '/api/ping', function (Request $request) {
     return Response::json(['ok' => true]);
@@ -22,6 +24,7 @@ $router->add('GET', '/api/games/{code}/check', function (Request $request) {
     }
     return Response::json(['code' => $code, 'valid' => true]);
 });
+
 $app = new App($router);
 $response = $app->handle(Request::fromBrowser());
 $response->send();
