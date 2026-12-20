@@ -22,6 +22,7 @@ const CLASS_FOLDERS = [
     'core',
     'models',
     'repositories',
+    'controllers',
 ];
 
 // Ο autoloader: όταν ο κώδικας χρησιμοποιήσει μια κλάση που δεν έχει φορτωθεί,
