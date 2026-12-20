@@ -4,6 +4,17 @@ require __DIR__ . '/../src/start.php';
 $config = new Config(__DIR__ . '/../.env');
 $db = new Database($config);
 $router = new Router();
+$users = new UserRepository($db);
+
+// ΠΡΟΣΩΡΙΝΟ: θα φύγει στο 6-4
+$router->add('GET', '/api/test/users/{id}', function (Request $request) use ($users) {
+    $user = $users->findById((int) $request->param('id'));
+    if ($user === null) {
+        throw new ApiError(404, 'Ο χρήστης δεν βρέθηκε.');
+    }
+    return Response::json($user->publicData());
+});
+
 $router->add('GET', '/api/ping', function (Request $request) {
     return Response::json(['ok' => true]);
 });
