@@ -7,30 +7,49 @@
  *   throw new ApiError(404, 'Δεν βρέθηκε.');
  * Αυτό σταματάει αμέσως ό,τι κάναμε, και η App το μετατρέπει σε απάντηση JSON.
  *
- * Κληρονομεί (extends) την Exception της PHP: είναι κι αυτή Exception,
- * απλώς ξέρει να γίνεται Response.
+ * Κληρονομεί (extends) την Exception της PHP. Επιπλέον κρατάει τα λάθη ανά πεδίο
+ * της φόρμας, για να τα δείξει το React κάτω από κάθε πεδίο:
+ *   {"message": "...", "errors": {"email": ["Το email χρησιμοποιείται ήδη."]}}
  *
- * Οι κωδικοί που θα χρησιμοποιούμε:
+ * Οι κωδικοί που χρησιμοποιούμε:
  *   401 = δεν είσαι συνδεδεμένος     403 = δεν έχεις δικαίωμα
  *   404 = δεν βρέθηκε               409 = δεν γίνεται τώρα
- *   422 = λάθη στη φόρμα            429 = πολλές προσπάθειες
+ *   419 = έληξε η σελίδα (CSRF)     422 = λάθη στη φόρμα
+ *   429 = πολλές προσπάθειες
  */
 
 class ApiError extends Exception
 {
-    public function __construct(int $status, string $message)
+    // το μήνυμα για «δεν βρέθηκε», που το χρησιμοποιούμε σε πολλά σημεία
+    public const NOT_FOUND = 'Δεν βρέθηκε. Έλεγξε τον κωδικό ή τη διεύθυνση.';
+
+    // τα λάθη ανά πεδίο, π.χ. ['email' => ['Το email χρησιμοποιείται ήδη.']]
+    private array $fieldErrors;
+
+    public function __construct(int $status, string $message, array $fieldErrors = [])
     {
-        // Καλούμε τον constructor της «μητέρας» κλάσης (Exception).
-        // Η Exception έχει ήδη θέσεις για μήνυμα και κωδικό: εκεί βάζουμε τον κωδικό HTTP.
         parent::__construct($message, $status);
+        $this->fieldErrors = $fieldErrors;
     }
 
     /**
-     * Το σφάλμα ως απάντηση JSON: {"message": "..."} με τον σωστό κωδικό.
+     * Ένα έτοιμο σφάλμα 404. Είναι static: το καλούμε από την κλάση, χωρίς αντικείμενο.
+     *   throw ApiError::notFound();
+     */
+    public static function notFound(): ApiError
+    {
+        return new ApiError(404, self::NOT_FOUND);
+    }
+
+    /**
+     * Το σφάλμα ως απάντηση JSON: το μήνυμα και, αν υπάρχουν, τα λάθη των πεδίων.
      */
     public function toResponse(): Response
     {
-        // getMessage() και getCode(): τις έχει έτοιμες η Exception
-        return Response::json(['message' => $this->getMessage()], $this->getCode());
+        $data = ['message' => $this->getMessage()];
+        if (count($this->fieldErrors) > 0) {
+            $data['errors'] = $this->fieldErrors;
+        }
+        return Response::json($data, $this->getCode());
     }
 }
