@@ -53,4 +53,24 @@ class UserRepository
         );
         return $this->findById($id);
     }
+
+        /**
+     * Φτιάχνει ή ενημερώνει έναν λογαριασμό με αυτό το email
+     * (για τον διαχειριστή και τους δοκιμαστικούς λογαριασμούς, βλ. Seeder.php).
+     */
+    public function saveAccount(
+        string $email,
+        string $name,
+        string $color,
+        string $password,
+        string $role
+    ): void {
+        // ON DUPLICATE KEY UPDATE: αν υπάρχει ήδη αυτό το email, αλλάζουμε την παλιά γραμμή
+        $this->db->run(
+            'INSERT INTO users (name, email, password, color, role) VALUES (?, ?, ?, ?, ?)
+             ON DUPLICATE KEY UPDATE name = VALUES(name), password = VALUES(password),
+                color = VALUES(color), role = VALUES(role)',
+            [$name, $email, password_hash($password, PASSWORD_DEFAULT), $color, $role]
+        );
+    }
 }

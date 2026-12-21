@@ -18,6 +18,8 @@ class Services
     public readonly Session $session;
     public readonly UserRepository $users;
     public readonly Auth $auth;
+    public readonly CategoryRepository $categories;
+    public readonly Seeder $seeder;
 
     public function __construct(string $envFile)
     {
@@ -26,7 +28,17 @@ class Services
         $this->db = new Database($this->config);
         $this->session = new Session();
         $this->users = new UserRepository($this->db);
+        $this->categories = new CategoryRepository($this->db);
         $this->auth = new Auth($this->session, $this->users);
+        // ο φάκελος backend/database: δύο φακέλους πάνω από το src/core
+        $databaseFolder = dirname(__DIR__, 2) . '/database';
+        $this->seeder = new Seeder(
+            $this->db,
+            $this->config,
+            $this->users,
+            $this->categories,
+            $databaseFolder
+        );
     }
 
     /**

@@ -22,6 +22,7 @@ const CLASS_FOLDERS = [
     'core',
     'models',
     'repositories',
+    'setup',
     'controllers',
 ];
 

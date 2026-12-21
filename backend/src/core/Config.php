@@ -35,6 +35,14 @@ class Config
     }
 
     /**
+     * Τρέχουμε στον κανονικό server; (APP_ENV=production)
+     */
+    public function isProduction(): bool
+    {
+        return $this->get('APP_ENV', 'local') === 'production';
+    }
+
+    /**
      * Διαβάζει το .env: μία ρύθμιση ανά γραμμή, στη μορφή ΚΛΕΙΔΙ=τιμή.
      */
     private function load(string $envFile): void
