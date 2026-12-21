@@ -1,0 +1,1837 @@
+{
+  "_comment": "Θεματικές κατηγορίες της Χρονομηχανής. Κάθε κατηγορία = σύνολο ετικετών (concepts) της Europeana. Τα πλήθη μετρήθηκαν με το Europeana Search API στις 2026-12-03 (εκτιμήσεις). Διαβάζεται από το CategorySeeder.",
+  "categories": [
+    {
+      "slug": "cities",
+      "name": "Πόλεις & αρχιτεκτονική",
+      "parent": null,
+      "sample_relevance": "good",
+      "min_score": 2,
+      "require_photo": true,
+      "keywords": [
+        "street",
+        "city",
+        "town",
+        "square",
+        "building",
+        "Straße",
+        "rue",
+        "οδός",
+        "πόλη",
+        "ulica",
+        "plein",
+        "piazza"
+      ],
+      "estimated": {
+        "all_items": 1312288,
+        "images": 801018,
+        "dated_images_1850_1999": 85768,
+        "dated_photos_1850_1999": 56751
+      },
+      "concepts": [
+        {
+          "id": 94,
+          "label_en": "Architecture",
+          "label_el": "Αρχιτεκτονική",
+          "items": 825176
+        },
+        {
+          "id": 29,
+          "label_en": "Building",
+          "label_el": "Κτήριο",
+          "items": 197777
+        },
+        {
+          "id": 1867,
+          "label_en": "House",
+          "label_el": "Οικία",
+          "items": 143846
+        },
+        {
+          "id": 44,
+          "label_en": "Monument",
+          "label_el": "Μνημείο",
+          "items": 65425
+        },
+        {
+          "id": 1846,
+          "label_en": "Bridge",
+          "label_el": "Γέφυρα",
+          "items": 44989
+        },
+        {
+          "id": 1848,
+          "label_en": "Castle",
+          "label_el": "Κάστρο",
+          "items": 25579
+        },
+        {
+          "id": 1886,
+          "label_en": "Square",
+          "label_el": "Πλατεία",
+          "items": 22515
+        },
+        {
+          "id": 1876,
+          "label_en": "Palace",
+          "label_el": "Ανάκτορο",
+          "items": 15135
+        },
+        {
+          "id": 1890,
+          "label_en": "Tower",
+          "label_el": "Πύργος",
+          "items": 13910
+        },
+        {
+          "id": 1869,
+          "label_en": "Marketplace",
+          "label_el": "Αγορά",
+          "items": 7707
+        },
+        {
+          "id": 3505,
+          "label_en": "Urbanism",
+          "label_el": "Πολεοδομία",
+          "items": 7080
+        },
+        {
+          "id": 1877,
+          "label_en": "Park",
+          "label_el": "Πάρκο",
+          "items": 29774
+        },
+        {
+          "id": 1866,
+          "label_en": "Harbor",
+          "label_el": "Λιμάνι",
+          "items": 26410
+        },
+        {
+          "id": 1838,
+          "label_en": "Apartment",
+          "label_el": "Διαμέρισμα",
+          "items": 11040
+        },
+        {
+          "id": 1892,
+          "label_en": "Villa",
+          "label_el": "Έπαυλη",
+          "items": 10703
+        },
+        {
+          "id": 1899,
+          "label_en": "Façade",
+          "label_el": "Πρόσοψη",
+          "items": 16557
+        },
+        {
+          "id": 1863,
+          "label_en": "Fountain",
+          "label_el": "Κρήνη",
+          "items": 13513
+        },
+        {
+          "id": 1881,
+          "label_en": "Rathaus",
+          "label_el": "Δημαρχείο",
+          "items": 8337
+        }
+      ]
+    },
+    {
+      "slug": "fashion",
+      "name": "Μόδα & ένδυση",
+      "parent": null,
+      "sample_relevance": "good",
+      "min_score": 2,
+      "require_photo": true,
+      "keywords": [
+        "fashion",
+        "dress",
+        "costume",
+        "hat",
+        "Mode",
+        "mode",
+        "μόδα",
+        "φόρεμα",
+        "moda",
+        "jurk"
+      ],
+      "estimated": {
+        "all_items": 788256,
+        "images": 536710,
+        "dated_images_1850_1999": 120227,
+        "dated_photos_1850_1999": 33458
+      },
+      "concepts": [
+        {
+          "id": 3407,
+          "label_en": "Fashion show",
+          "label_el": "",
+          "items": 586067
+        },
+        {
+          "id": 2340,
+          "label_en": "Fashion photography",
+          "label_el": "",
+          "items": 541718
+        },
+        {
+          "id": 2336,
+          "label_en": "Fashion collection",
+          "label_el": "",
+          "items": 525208
+        },
+        {
+          "id": 2715,
+          "label_en": "Womenswear",
+          "label_el": "Γυναικεία ένδυση",
+          "items": 427833
+        },
+        {
+          "id": 2454,
+          "label_en": "Men's clothing",
+          "label_el": "Ανδρική ένδυση",
+          "items": 103226
+        },
+        {
+          "id": 2714,
+          "label_en": "Women's clothing",
+          "label_el": "",
+          "items": 62525
+        },
+        {
+          "id": 2393,
+          "label_en": "Haute couture",
+          "label_el": "Υψηλή ραπτική",
+          "items": 56948
+        },
+        {
+          "id": 2544,
+          "label_en": "Ready-to-wear",
+          "label_el": "",
+          "items": 44388
+        },
+        {
+          "id": 2317,
+          "label_en": "Dress",
+          "label_el": "Φόρεμα",
+          "items": 31035
+        },
+        {
+          "id": 2388,
+          "label_en": "Hat",
+          "label_el": "Καπέλο",
+          "items": 35906
+        },
+        {
+          "id": 33,
+          "label_en": "Costume",
+          "label_el": "Ενδυμασία",
+          "items": 12574
+        },
+        {
+          "id": 2252,
+          "label_en": "Children's clothing",
+          "label_el": "Παιδικό ένδυμα",
+          "items": 11109
+        },
+        {
+          "id": 2705,
+          "label_en": "Wedding dress",
+          "label_el": "Νυφικό φόρεμα",
+          "items": 3733
+        },
+        {
+          "id": 41,
+          "label_en": "Jewelry",
+          "label_el": "Κόσμημα",
+          "items": 37728
+        },
+        {
+          "id": 2380,
+          "label_en": "Hairstyle",
+          "label_el": "Κόμμωση",
+          "items": 5306
+        }
+      ]
+    },
+    {
+      "slug": "war",
+      "name": "Πόλεμος & στρατός",
+      "parent": null,
+      "sample_relevance": "good",
+      "min_score": 2,
+      "require_photo": true,
+      "keywords": [
+        "war",
+        "soldier",
+        "army",
+        "military",
+        "Krieg",
+        "Soldat",
+        "guerre",
+        "πόλεμος",
+        "στρατιώτ",
+        "wojna",
+        "oorlog"
+      ],
+      "estimated": {
+        "all_items": 488273,
+        "images": 170672,
+        "dated_images_1850_1999": 60932,
+        "dated_photos_1850_1999": 45957
+      },
+      "concepts": [
+        {
+          "id": 83,
+          "label_en": "World War I",
+          "label_el": "Α΄ Παγκόσμιος Πόλεμος",
+          "items": 225345
+        },
+        {
+          "id": 3286,
+          "label_en": "World War II",
+          "label_el": "Β΄ Παγκόσμιος Πόλεμος",
+          "items": 206747
+        },
+        {
+          "id": 2690,
+          "label_en": "Uniform",
+          "label_el": "Στολή",
+          "items": 39042
+        },
+        {
+          "id": 3290,
+          "label_en": "Second Italo-Ethiopian War",
+          "label_el": "Δεύτερος Ιταλο-Αιθιοπικός Πόλεμος",
+          "items": 3624
+        },
+        {
+          "id": 1842,
+          "label_en": "Barracks",
+          "label_el": "Στρατώνας",
+          "items": 3418
+        },
+        {
+          "id": 1916,
+          "label_en": "Sword",
+          "label_el": "Ξίφος",
+          "items": 11110
+        }
+      ]
+    },
+    {
+      "slug": "portraits",
+      "name": "Πορτρέτα & άνθρωποι",
+      "parent": null,
+      "sample_relevance": "good",
+      "min_score": 2,
+      "require_photo": true,
+      "keywords": [
+        "portrait",
+        "Porträt",
+        "portret",
+        "πορτρέτο",
+        "ritratto",
+        "people",
+        "family"
+      ],
+      "estimated": {
+        "all_items": 327729,
+        "images": 300118,
+        "dated_images_1850_1999": 44431,
+        "dated_photos_1850_1999": 36122
+      },
+      "concepts": [
+        {
+          "id": 106,
+          "label_en": "Portrait",
+          "label_el": "Προσωπογραφία",
+          "items": 243146
+        },
+        {
+          "id": 1718,
+          "label_en": "Group portrait",
+          "label_el": "",
+          "items": 89760
+        }
+      ]
+    },
+    {
+      "slug": "daily-life",
+      "name": "Καθημερινή ζωή & ελεύθερος χρόνος",
+      "parent": null,
+      "sample_relevance": "good",
+      "min_score": 2,
+      "require_photo": true,
+      "keywords": [
+        "market",
+        "beach",
+        "family",
+        "children",
+        "holiday",
+        "café",
+        "Markt",
+        "plage",
+        "αγορά",
+        "παραλία",
+        "rynek"
+      ],
+      "estimated": {
+        "all_items": 389172,
+        "images": 302743,
+        "dated_images_1850_1999": 43022,
+        "dated_photos_1850_1999": 25507
+      },
+      "concepts": [
+        {
+          "id": 3488,
+          "label_en": "Society",
+          "label_el": "Κοινωνία",
+          "items": 106193
+        },
+        {
+          "id": 1883,
+          "label_en": "School",
+          "label_el": "Σχολείο",
+          "items": 57090
+        },
+        {
+          "id": 120,
+          "label_en": "Education",
+          "label_el": "Εκπαίδευση",
+          "items": 45634
+        },
+        {
+          "id": 124,
+          "label_en": "Food",
+          "label_el": "Τροφή",
+          "items": 26459
+        },
+        {
+          "id": 3433,
+          "label_en": "Leisure",
+          "label_el": "Αναψυχή",
+          "items": 32244
+        },
+        {
+          "id": 3499,
+          "label_en": "Tourism",
+          "label_el": "Τουρισμός",
+          "items": 33840
+        },
+        {
+          "id": 3506,
+          "label_en": "Vacation",
+          "label_el": "",
+          "items": 4523
+        },
+        {
+          "id": 3096,
+          "label_en": "Bathing",
+          "label_el": "",
+          "items": 5033
+        },
+        {
+          "id": 56,
+          "label_en": "Toy",
+          "label_el": "Παιχνίδι",
+          "items": 19135
+        },
+        {
+          "id": 113,
+          "label_en": "Game",
+          "label_el": "Παιχνίδι",
+          "items": 15058
+        },
+        {
+          "id": 3123,
+          "label_en": "Recreation",
+          "label_el": "",
+          "items": 6117
+        },
+        {
+          "id": 92,
+          "label_en": "Dwelling",
+          "label_el": "Κατοικία",
+          "items": 50625
+        },
+        {
+          "id": 2004,
+          "label_en": "Bread",
+          "label_el": "Ψωμί",
+          "items": 3952
+        }
+      ]
+    },
+    {
+      "slug": "archaeology",
+      "name": "Αρχαιολογία & αρχαιότητα",
+      "parent": null,
+      "sample_relevance": "good",
+      "min_score": 2,
+      "require_photo": true,
+      "keywords": [
+        "excavation",
+        "archaeolog",
+        "ruins",
+        "temple",
+        "Ausgrabung",
+        "fouille",
+        "ανασκαφή",
+        "αρχαί",
+        "wykopalisk",
+        "opgraving"
+      ],
+      "estimated": {
+        "all_items": 2167600,
+        "images": 1274047,
+        "dated_images_1850_1999": 47415,
+        "dated_photos_1850_1999": 32683
+      },
+      "concepts": [
+        {
+          "id": 80,
+          "label_en": "Archaeology",
+          "label_el": "Αρχαιολογία",
+          "items": 1100395
+        },
+        {
+          "id": 25,
+          "label_en": "Archaeological site",
+          "label_el": "Αρχαιολογικός χώρος",
+          "items": 1305889
+        },
+        {
+          "id": 26,
+          "label_en": "Archaeological artefact",
+          "label_el": "Τέχνεργο",
+          "items": 277704
+        },
+        {
+          "id": 213,
+          "label_en": "Ancient Rome",
+          "label_el": "Αρχαία Ρώμη",
+          "items": 68630
+        },
+        {
+          "id": 1840,
+          "label_en": "Archaeological excavation",
+          "label_el": "Ανασκαφή",
+          "items": 13980
+        },
+        {
+          "id": 1882,
+          "label_en": "Ruins",
+          "label_el": "Ερείπια",
+          "items": 22529
+        },
+        {
+          "id": 210,
+          "label_en": "Iron Age",
+          "label_el": "Εποχή του Σιδήρου",
+          "items": 24527
+        },
+        {
+          "id": 211,
+          "label_en": "Neolithic",
+          "label_el": "Νεολιθική περίοδος",
+          "items": 8108
+        },
+        {
+          "id": 209,
+          "label_en": "Bronze Age",
+          "label_el": "Εποχή του Χαλκού",
+          "items": 6141
+        },
+        {
+          "id": 1921,
+          "label_en": "Stone Age",
+          "label_el": "Εποχή του λίθου",
+          "items": 6553
+        },
+        {
+          "id": 1837,
+          "label_en": "Ancient monument",
+          "label_el": "Αρχαίο μνημείο",
+          "items": 3720
+        }
+      ]
+    },
+    {
+      "slug": "music-theatre",
+      "name": "Μουσική, θέατρο & θέαμα",
+      "parent": null,
+      "sample_relevance": "good",
+      "min_score": 2,
+      "require_photo": true,
+      "keywords": [
+        "concert",
+        "theatre",
+        "theater",
+        "orchestra",
+        "band",
+        "singer",
+        "Konzert",
+        "θέατρο",
+        "συναυλία",
+        "teatr",
+        "concerto"
+      ],
+      "estimated": {
+        "all_items": 478279,
+        "images": 279566,
+        "dated_images_1850_1999": 35110,
+        "dated_photos_1850_1999": 20891
+      },
+      "concepts": [
+        {
+          "id": 62,
+          "label_en": "Music",
+          "label_el": "Μουσική",
+          "items": 136294
+        },
+        {
+          "id": 46,
+          "label_en": "Musical instrument",
+          "label_el": "Μουσικό όργανο",
+          "items": 92445
+        },
+        {
+          "id": 111,
+          "label_en": "Dance",
+          "label_el": "Χορός",
+          "items": 46565
+        },
+        {
+          "id": 112,
+          "label_en": "Theatre",
+          "label_el": "Θέατρο",
+          "items": 38329
+        },
+        {
+          "id": 3331,
+          "label_en": "Film",
+          "label_el": "Ταινία",
+          "items": 104359
+        },
+        {
+          "id": 110,
+          "label_en": "Circus",
+          "label_el": "Τσίρκο",
+          "items": 6350
+        },
+        {
+          "id": 247,
+          "label_en": "Opera",
+          "label_el": "Όπερα",
+          "items": 10038
+        },
+        {
+          "id": 3462,
+          "label_en": "Pop music",
+          "label_el": "Ποπ μουσική",
+          "items": 36731
+        },
+        {
+          "id": 1098,
+          "label_en": "Folk music",
+          "label_el": "Παραδοσιακή μουσική",
+          "items": 6503
+        },
+        {
+          "id": 1644,
+          "label_en": "Jazz",
+          "label_el": "Τζαζ",
+          "items": 3857
+        },
+        {
+          "id": 1874,
+          "label_en": "Movie theater",
+          "label_el": "Κινηματογράφος",
+          "items": 3724
+        },
+        {
+          "id": 1889,
+          "label_en": "Theatre building",
+          "label_el": "Θέατρο",
+          "items": 3705
+        },
+        {
+          "id": 637,
+          "label_en": "Traditional folk song",
+          "label_el": "Δημοτικό τραγούδι",
+          "items": 6229
+        }
+      ]
+    },
+    {
+      "slug": "rural",
+      "name": "Αγροτική ζωή & επαγγέλματα",
+      "parent": null,
+      "sample_relevance": "good",
+      "min_score": 2,
+      "require_photo": true,
+      "keywords": [
+        "farm",
+        "harvest",
+        "field",
+        "farmer",
+        "craft",
+        "Bauer",
+        "Ernte",
+        "ferme",
+        "αγρότ",
+        "θερισμ",
+        "wieś",
+        "boer"
+      ],
+      "estimated": {
+        "all_items": 234901,
+        "images": 177627,
+        "dated_images_1850_1999": 22472,
+        "dated_photos_1850_1999": 18607
+      },
+      "concepts": [
+        {
+          "id": 134,
+          "label_en": "Agriculture",
+          "label_el": "Καλλιέργεια",
+          "items": 89533
+        },
+        {
+          "id": 1862,
+          "label_en": "Farm",
+          "label_el": "Αγρόκτημα",
+          "items": 26883
+        },
+        {
+          "id": 149,
+          "label_en": "Forestry",
+          "label_el": "Δασολογία",
+          "items": 35970
+        },
+        {
+          "id": 3012,
+          "label_en": "Fishing",
+          "label_el": "Αλιεία",
+          "items": 18762
+        },
+        {
+          "id": 171,
+          "label_en": "Animal husbandry",
+          "label_el": "Κτηνοτροφία",
+          "items": 8915
+        },
+        {
+          "id": 1871,
+          "label_en": "Mill",
+          "label_el": "Μύλος",
+          "items": 26124
+        },
+        {
+          "id": 2287,
+          "label_en": "Craft",
+          "label_el": "Τεχνική",
+          "items": 34790
+        }
+      ]
+    },
+    {
+      "slug": "transport",
+      "name": "Μεταφορές & οχήματα",
+      "parent": null,
+      "sample_relevance": "mixed",
+      "min_score": 3,
+      "require_photo": true,
+      "keywords": [
+        "car",
+        "tram",
+        "train",
+        "bus",
+        "ship",
+        "aircraft",
+        "bicycle",
+        "Auto",
+        "Zug",
+        "voiture",
+        "τρένο",
+        "αυτοκίνητο",
+        "tramwaj",
+        "trein"
+      ],
+      "estimated": {
+        "all_items": 232673,
+        "images": 209323,
+        "dated_images_1850_1999": 21264,
+        "dated_photos_1850_1999": 16121
+      },
+      "concepts": [
+        {
+          "id": 187,
+          "label_en": "Transport",
+          "label_el": "Μεταφορές",
+          "items": 40036
+        },
+        {
+          "id": 3337,
+          "label_en": "Car",
+          "label_el": "Αυτοκίνητο",
+          "items": 58401
+        },
+        {
+          "id": 3225,
+          "label_en": "Racing automobile",
+          "label_el": "Αγωνιστικό αυτοκίνητο",
+          "items": 840
+        },
+        {
+          "id": 186,
+          "label_en": "Ship",
+          "label_el": "Πλοίο",
+          "items": 80479
+        },
+        {
+          "id": 3216,
+          "label_en": "Bicycle",
+          "label_el": "Ποδήλατο",
+          "items": 17968
+        },
+        {
+          "id": 3321,
+          "label_en": "Airplane",
+          "label_el": "Αεροπλάνο",
+          "items": 12673
+        },
+        {
+          "id": 3349,
+          "label_en": "Tram",
+          "label_el": "Τραμ",
+          "items": 5710
+        },
+        {
+          "id": 3338,
+          "label_en": "Public transport",
+          "label_el": "Δημόσια συγκοινωνία",
+          "items": 6189
+        },
+        {
+          "id": 3360,
+          "label_en": "Aviation",
+          "label_el": "Αεροπορία",
+          "items": 5400
+        },
+        {
+          "id": 1880,
+          "label_en": "Railway station",
+          "label_el": "Σιδηροδρομικός σταθμός",
+          "items": 15378
+        }
+      ]
+    },
+    {
+      "slug": "cars",
+      "name": "Αυτοκίνητα",
+      "parent": "transport",
+      "sample_relevance": "mixed",
+      "min_score": 3,
+      "require_photo": true,
+      "keywords": [
+        "car",
+        "automobile",
+        "Auto",
+        "Automobil",
+        "voiture",
+        "αυτοκίνητο",
+        "samochód",
+        "bil",
+        "auto"
+      ],
+      "estimated": {
+        "all_items": 61572,
+        "images": 57346,
+        "dated_images_1850_1999": 9528,
+        "dated_photos_1850_1999": 8268
+      },
+      "concepts": [
+        {
+          "id": 3337,
+          "label_en": "Car",
+          "label_el": "Αυτοκίνητο",
+          "items": 58401
+        },
+        {
+          "id": 3225,
+          "label_en": "Racing automobile",
+          "label_el": "Αγωνιστικό αυτοκίνητο",
+          "items": 840
+        },
+        {
+          "id": 2979,
+          "label_en": "Auto racing",
+          "label_el": "Αγώνας αυτοκινήτων",
+          "items": 3814
+        }
+      ]
+    },
+    {
+      "slug": "sport",
+      "name": "Αθλητισμός",
+      "parent": null,
+      "sample_relevance": "mixed",
+      "min_score": 3,
+      "require_photo": true,
+      "keywords": [
+        "sport",
+        "match",
+        "race",
+        "athlet",
+        "Sport",
+        "Rennen",
+        "course",
+        "αθλητ",
+        "αγώνας",
+        "zawody",
+        "wedstrijd"
+      ],
+      "estimated": {
+        "all_items": 246205,
+        "images": 148791,
+        "dated_images_1850_1999": 18667,
+        "dated_photos_1850_1999": 10530
+      },
+      "concepts": [
+        {
+          "id": 114,
+          "label_en": "Sport",
+          "label_el": "Αθλητισμός",
+          "items": 184435
+        },
+        {
+          "id": 3130,
+          "label_en": "Athlete",
+          "label_el": "Αθλητής",
+          "items": 11890
+        },
+        {
+          "id": 2978,
+          "label_en": "Athletics",
+          "label_el": "Στίβος",
+          "items": 9983
+        },
+        {
+          "id": 3139,
+          "label_en": "Equestrian",
+          "label_el": "Αθλητής ιππασίας",
+          "items": 8562
+        },
+        {
+          "id": 3001,
+          "label_en": "Cycle sport",
+          "label_el": "Ποδηλασία",
+          "items": 6169
+        },
+        {
+          "id": 3118,
+          "label_en": "Sports competition",
+          "label_el": "Αθλητική διοργάνωση",
+          "items": 5383
+        },
+        {
+          "id": 3120,
+          "label_en": "Olympic Games",
+          "label_el": "Ολυμπιακοί Αγώνες",
+          "items": 7717
+        },
+        {
+          "id": 3129,
+          "label_en": "Team",
+          "label_el": "Ομάδα",
+          "items": 6325
+        },
+        {
+          "id": 3143,
+          "label_en": "Skier",
+          "label_el": "Σκιέρ",
+          "items": 5381
+        },
+        {
+          "id": 3057,
+          "label_en": "Rowing",
+          "label_el": "Κωπηλασία",
+          "items": 5256
+        },
+        {
+          "id": 3060,
+          "label_en": "Sailing",
+          "label_el": "Ιστιοπλοΐα",
+          "items": 4228
+        },
+        {
+          "id": 2990,
+          "label_en": "Boxing",
+          "label_el": "Πυγμαχία",
+          "items": 4216
+        },
+        {
+          "id": 3068,
+          "label_en": "Skiing",
+          "label_el": "",
+          "items": 4156
+        },
+        {
+          "id": 2979,
+          "label_en": "Auto racing",
+          "label_el": "Αγώνας αυτοκινήτων",
+          "items": 3814
+        },
+        {
+          "id": 3021,
+          "label_en": "Handball",
+          "label_el": "Χειροσφαίριση",
+          "items": 3770
+        },
+        {
+          "id": 3043,
+          "label_en": "Mountaineering",
+          "label_el": "Ορειβασία",
+          "items": 3455
+        },
+        {
+          "id": 3078,
+          "label_en": "Competitive swimming",
+          "label_el": "Κολύμβηση",
+          "items": 3370
+        },
+        {
+          "id": 3136,
+          "label_en": "Cyclist",
+          "label_el": "Ποδηλάτης",
+          "items": 3042
+        },
+        {
+          "id": 3059,
+          "label_en": "Running",
+          "label_el": "Τρέξιμο",
+          "items": 3019
+        },
+        {
+          "id": 3178,
+          "label_en": "Competitive diver",
+          "label_el": "Αθλητής καταδύσεων",
+          "items": 5978
+        },
+        {
+          "id": 3264,
+          "label_en": "Sports complex",
+          "label_el": "Αθλητικό συγκρότημα",
+          "items": 2975
+        },
+        {
+          "id": 3268,
+          "label_en": "Sports venue",
+          "label_el": "Αθλητικός χώρος",
+          "items": 1805
+        }
+      ]
+    },
+    {
+      "slug": "football",
+      "name": "Ποδόσφαιρο",
+      "parent": "sport",
+      "sample_relevance": "good",
+      "min_score": 2,
+      "require_photo": true,
+      "keywords": [
+        "football",
+        "soccer",
+        "Fußball",
+        "ποδόσφαιρο",
+        "voetbal",
+        "piłka nożna",
+        "fotboll",
+        "calcio"
+      ],
+      "estimated": {
+        "all_items": 29166,
+        "images": 24781,
+        "dated_images_1850_1999": 2350,
+        "dated_photos_1850_1999": 1611
+      },
+      "concepts": [
+        {
+          "id": 2977,
+          "label_en": "Association football",
+          "label_el": "Ποδόσφαιρο",
+          "items": 27781
+        },
+        {
+          "id": 3135,
+          "label_en": "Association football player",
+          "label_el": "Ποδοσφαιριστής",
+          "items": 1815
+        },
+        {
+          "id": 3233,
+          "label_en": "Association football venue",
+          "label_el": "Στάδιο ποδοσφαίρου",
+          "items": 72
+        }
+      ]
+    },
+    {
+      "slug": "art",
+      "name": "Τέχνη (ζωγραφική, γλυπτική)",
+      "parent": null,
+      "sample_relevance": "good",
+      "min_score": 2,
+      "require_photo": true,
+      "keywords": [
+        "sculpture",
+        "statue",
+        "painting",
+        "monument",
+        "Skulptur",
+        "statue",
+        "γλυπτό",
+        "άγαλμα",
+        "rzeźba",
+        "beeld"
+      ],
+      "estimated": {
+        "all_items": 510717,
+        "images": 444135,
+        "dated_images_1850_1999": 66957,
+        "dated_photos_1850_1999": 6025
+      },
+      "concepts": [
+        {
+          "id": 190,
+          "label_en": "Art",
+          "label_el": "Τέχνη",
+          "items": 154187
+        },
+        {
+          "id": 47,
+          "label_en": "Painting",
+          "label_el": "Ζωγραφική",
+          "items": 127667
+        },
+        {
+          "id": 51,
+          "label_en": "Art of sculpture",
+          "label_el": "Γλυπτική",
+          "items": 72891
+        },
+        {
+          "id": 2716,
+          "label_en": "Work of art",
+          "label_el": "Έργο τέχνης",
+          "items": 40168
+        },
+        {
+          "id": 221,
+          "label_en": "Watercolor",
+          "label_el": "Υδατογραφία",
+          "items": 36499
+        },
+        {
+          "id": 222,
+          "label_en": "Oil painting",
+          "label_el": "Ελαιογραφία",
+          "items": 21673
+        },
+        {
+          "id": 217,
+          "label_en": "Landscape painting",
+          "label_el": "Τοπιογραφία",
+          "items": 17745
+        },
+        {
+          "id": 215,
+          "label_en": "Still life",
+          "label_el": "Νεκρή φύση",
+          "items": 4576
+        },
+        {
+          "id": 194,
+          "label_en": "Visual arts",
+          "label_el": "Εικαστικές τέχνες",
+          "items": 37495
+        },
+        {
+          "id": 191,
+          "label_en": "Fine art",
+          "label_el": "Καλές τέχνες",
+          "items": 16880
+        },
+        {
+          "id": 97,
+          "label_en": "Contemporary art",
+          "label_el": "Σύγχρονη τέχνη",
+          "items": 16628
+        },
+        {
+          "id": 96,
+          "label_en": "Art Nouveau",
+          "label_el": "Αρ Νουβό",
+          "items": 20642
+        }
+      ]
+    },
+    {
+      "slug": "posters",
+      "name": "Αφίσες, διαφήμιση & καρτ-ποστάλ",
+      "parent": null,
+      "sample_relevance": "mixed",
+      "min_score": 3,
+      "require_photo": false,
+      "keywords": [
+        "poster",
+        "advertisement",
+        "postcard",
+        "Plakat",
+        "affiche",
+        "αφίσα",
+        "καρτ-ποστάλ",
+        "plakat",
+        "ansichtkaart"
+      ],
+      "estimated": {
+        "all_items": 479801,
+        "images": 408696,
+        "dated_images_1850_1999": 92539,
+        "dated_photos_1850_1999": 12488
+      },
+      "concepts": [
+        {
+          "id": 3320,
+          "label_en": "Advertisement",
+          "label_el": "Διαφήμιση",
+          "items": 73218
+        },
+        {
+          "id": 49,
+          "label_en": "Poster",
+          "label_el": "Αφίσα",
+          "items": 157118
+        },
+        {
+          "id": 50,
+          "label_en": "Postcard",
+          "label_el": "Καρτ ποστάλ",
+          "items": 244490
+        },
+        {
+          "id": 3319,
+          "label_en": "Television advertisement",
+          "label_el": "",
+          "items": 7010
+        }
+      ]
+    },
+    {
+      "slug": "folklore",
+      "name": "Λαογραφία & παράδοση",
+      "parent": null,
+      "sample_relevance": "mixed",
+      "min_score": 3,
+      "require_photo": true,
+      "keywords": [
+        "folk",
+        "tradition",
+        "costume",
+        "custom",
+        "Tracht",
+        "Brauch",
+        "folklore",
+        "λαογραφ",
+        "παραδοσιακ",
+        "ludow",
+        "klederdracht"
+      ],
+      "estimated": {
+        "all_items": 103842,
+        "images": 90847,
+        "dated_images_1850_1999": 13009,
+        "dated_photos_1850_1999": 5731
+      },
+      "concepts": [
+        {
+          "id": 123,
+          "label_en": "Folklore",
+          "label_el": "Λαογραφία",
+          "items": 46030
+        },
+        {
+          "id": 121,
+          "label_en": "Ethnology",
+          "label_el": "Εθνολογία",
+          "items": 45367
+        },
+        {
+          "id": 3100,
+          "label_en": "Human tower (castell)",
+          "label_el": "Castell",
+          "items": 3832
+        },
+        {
+          "id": 3122,
+          "label_en": "Parade",
+          "label_el": "Παρέλαση",
+          "items": 8770
+        }
+      ]
+    },
+    {
+      "slug": "religion",
+      "name": "Θρησκεία & ναοί",
+      "parent": null,
+      "sample_relevance": "poor",
+      "min_score": 3,
+      "require_photo": true,
+      "keywords": [
+        "church",
+        "priest",
+        "procession",
+        "monastery",
+        "Kirche",
+        "église",
+        "εκκλησία",
+        "ναός",
+        "kościół",
+        "kerk"
+      ],
+      "estimated": {
+        "all_items": 252323,
+        "images": 179681,
+        "dated_images_1850_1999": 14933,
+        "dated_photos_1850_1999": 8720
+      },
+      "concepts": [
+        {
+          "id": 84,
+          "label_en": "Religion",
+          "label_el": "Θρησκεία",
+          "items": 60042
+        },
+        {
+          "id": 1853,
+          "label_en": "Church building",
+          "label_el": "Εκκλησία",
+          "items": 121162
+        },
+        {
+          "id": 86,
+          "label_en": "Christianity",
+          "label_el": "Χριστιανισμός",
+          "items": 22392
+        },
+        {
+          "id": 89,
+          "label_en": "Judaism",
+          "label_el": "Ιουδαϊσμός",
+          "items": 8600
+        },
+        {
+          "id": 87,
+          "label_en": "Hinduism",
+          "label_el": "Ινδουισμός",
+          "items": 4071
+        },
+        {
+          "id": 88,
+          "label_en": "Islam",
+          "label_el": "Ισλάμ",
+          "items": 3986
+        },
+        {
+          "id": 1873,
+          "label_en": "Mosque",
+          "label_el": "Τζαμί",
+          "items": 3564
+        },
+        {
+          "id": 1872,
+          "label_en": "Monastery",
+          "label_el": "Μοναστήρι",
+          "items": 9771
+        },
+        {
+          "id": 1849,
+          "label_en": "Cathedral",
+          "label_el": "Καθεδρικός ναός",
+          "items": 11103
+        },
+        {
+          "id": 1852,
+          "label_en": "Chapel",
+          "label_el": "Παρεκκλήσιο",
+          "items": 8977
+        },
+        {
+          "id": 1835,
+          "label_en": "Altar",
+          "label_el": "Βωμός",
+          "items": 12837
+        },
+        {
+          "id": 2864,
+          "label_en": "Bible",
+          "label_el": "Αγία Γραφή",
+          "items": 6045
+        }
+      ]
+    },
+    {
+      "slug": "coins-stamps",
+      "name": "Νομίσματα, μετάλλια & γραμματόσημα",
+      "parent": null,
+      "sample_relevance": "scans",
+      "min_score": 2,
+      "require_photo": false,
+      "keywords": [
+        "coin",
+        "medal",
+        "stamp",
+        "Münze",
+        "Briefmarke",
+        "monnaie",
+        "timbre",
+        "νόμισμα",
+        "γραμματόσημο",
+        "moneta",
+        "znaczek"
+      ],
+      "estimated": {
+        "all_items": 698166,
+        "images": 685360,
+        "dated_images_1850_1999": 29925,
+        "dated_photos_1850_1999": 476
+      },
+      "concepts": [
+        {
+          "id": 1908,
+          "label_en": "Coin",
+          "label_el": "Νόμισμα",
+          "items": 623829
+        },
+        {
+          "id": 1945,
+          "label_en": "Numismatics",
+          "label_el": "Νομισματολογία",
+          "items": 86616
+        },
+        {
+          "id": 3227,
+          "label_en": "Medal",
+          "label_el": "Μετάλλιο",
+          "items": 32754
+        },
+        {
+          "id": 2535,
+          "label_en": "Postage stamp",
+          "label_el": "Γραμματόσημο",
+          "items": 17143
+        }
+      ]
+    },
+    {
+      "slug": "stamps",
+      "name": "Γραμματόσημα",
+      "parent": "coins-stamps",
+      "sample_relevance": "scans",
+      "min_score": 2,
+      "require_photo": false,
+      "keywords": [
+        "stamp",
+        "Briefmarke",
+        "timbre",
+        "γραμματόσημο",
+        "postzegel",
+        "znaczek",
+        "frimärke",
+        "francobollo"
+      ],
+      "estimated": {
+        "all_items": 17143,
+        "images": 16832,
+        "dated_images_1850_1999": 2806,
+        "dated_photos_1850_1999": 16
+      },
+      "concepts": [
+        {
+          "id": 2535,
+          "label_en": "Postage stamp",
+          "label_el": "Γραμματόσημο",
+          "items": 17143
+        }
+      ]
+    },
+    {
+      "slug": "maps",
+      "name": "Χάρτες & γεωγραφία",
+      "parent": null,
+      "sample_relevance": "scans",
+      "min_score": 2,
+      "require_photo": false,
+      "keywords": [
+        "map",
+        "Karte",
+        "carte",
+        "χάρτης",
+        "mapa",
+        "kaart"
+      ],
+      "estimated": {
+        "all_items": 366355,
+        "images": 141817,
+        "dated_images_1850_1999": 22238,
+        "dated_photos_1850_1999": 499
+      },
+      "concepts": [
+        {
+          "id": 43,
+          "label_en": "Map",
+          "label_el": "Χάρτης",
+          "items": 282979
+        },
+        {
+          "id": 151,
+          "label_en": "Geography",
+          "label_el": "Γεωγραφία",
+          "items": 77878
+        },
+        {
+          "id": 2971,
+          "label_en": "Cartography",
+          "label_el": "Χαρτογραφία",
+          "items": 12344
+        },
+        {
+          "id": 2826,
+          "label_en": "Atlas",
+          "label_el": "Άτλας",
+          "items": 7214
+        }
+      ]
+    },
+    {
+      "slug": "nature",
+      "name": "Φύση & φυσικές επιστήμες",
+      "parent": null,
+      "sample_relevance": "mixed",
+      "min_score": 3,
+      "require_photo": true,
+      "keywords": [
+        "landscape",
+        "forest",
+        "mountain",
+        "river",
+        "Landschaft",
+        "paysage",
+        "τοπίο",
+        "βουνό",
+        "krajobraz",
+        "landschap"
+      ],
+      "estimated": {
+        "all_items": 6386483,
+        "images": 6275846,
+        "dated_images_1850_1999": 26969,
+        "dated_photos_1850_1999": 1090
+      },
+      "concepts": [
+        {
+          "id": 163,
+          "label_en": "Botany",
+          "label_el": "Βοτανική",
+          "items": 4236794
+        },
+        {
+          "id": 167,
+          "label_en": "Biological specimen",
+          "label_el": "",
+          "items": 6200467
+        },
+        {
+          "id": 169,
+          "label_en": "Zoology",
+          "label_el": "Ζωολογία",
+          "items": 35390
+        },
+        {
+          "id": 156,
+          "label_en": "Natural history",
+          "label_el": "Φυσική ιστορία",
+          "items": 25190
+        },
+        {
+          "id": 152,
+          "label_en": "Geology",
+          "label_el": "Γεωλογία",
+          "items": 16710
+        },
+        {
+          "id": 2352,
+          "label_en": "Flower",
+          "label_el": "Άνθος",
+          "items": 24292
+        },
+        {
+          "id": 140,
+          "label_en": "Biology",
+          "label_el": "Βιολογία",
+          "items": 65625
+        },
+        {
+          "id": 147,
+          "label_en": "Entomology",
+          "label_el": "Εντομολογία",
+          "items": 5543
+        },
+        {
+          "id": 150,
+          "label_en": "Paleontology",
+          "label_el": "Παλαιοντολογία",
+          "items": 6409
+        }
+      ]
+    },
+    {
+      "slug": "medicine",
+      "name": "Ιατρική & υγεία",
+      "parent": null,
+      "sample_relevance": "good",
+      "min_score": 2,
+      "require_photo": true,
+      "keywords": [
+        "hospital",
+        "doctor",
+        "nurse",
+        "medicine",
+        "Krankenhaus",
+        "hôpital",
+        "νοσοκομείο",
+        "γιατρ",
+        "szpital",
+        "ziekenhuis"
+      ],
+      "estimated": {
+        "all_items": 61136,
+        "images": 19856,
+        "dated_images_1850_1999": 3662,
+        "dated_photos_1850_1999": 1764
+      },
+      "concepts": [
+        {
+          "id": 154,
+          "label_en": "Medicine",
+          "label_el": "Ιατρική",
+          "items": 35277
+        },
+        {
+          "id": 159,
+          "label_en": "Hygiene",
+          "label_el": "Υγειινή",
+          "items": 7013
+        },
+        {
+          "id": 166,
+          "label_en": "Surgery",
+          "label_el": "Χειρουργική",
+          "items": 6238
+        },
+        {
+          "id": 145,
+          "label_en": "Disease",
+          "label_el": "Νόσος",
+          "items": 4154
+        },
+        {
+          "id": 137,
+          "label_en": "Anatomy",
+          "label_el": "Ανατομία",
+          "items": 10611
+        },
+        {
+          "id": 3421,
+          "label_en": "HIV/AIDS",
+          "label_el": "AIDS",
+          "items": 4543
+        }
+      ]
+    },
+    {
+      "slug": "industry",
+      "name": "Βιομηχανία & τεχνολογία",
+      "parent": null,
+      "sample_relevance": "good",
+      "min_score": 2,
+      "require_photo": true,
+      "keywords": [
+        "factory",
+        "industry",
+        "machine",
+        "worker",
+        "mine",
+        "Fabrik",
+        "usine",
+        "εργοστάσιο",
+        "fabryka",
+        "fabriek"
+      ],
+      "estimated": {
+        "all_items": 43562,
+        "images": 29802,
+        "dated_images_1850_1999": 4127,
+        "dated_photos_1850_1999": 2326
+      },
+      "concepts": [
+        {
+          "id": 1861,
+          "label_en": "Factory",
+          "label_el": "Εργοστάσιο",
+          "items": 15511
+        },
+        {
+          "id": 178,
+          "label_en": "Engineering",
+          "label_el": "Μηχανική",
+          "items": 4822
+        },
+        {
+          "id": 3451,
+          "label_en": "Nuclear power",
+          "label_el": "Πυρηνική ενέργεια",
+          "items": 3232
+        },
+        {
+          "id": 1893,
+          "label_en": "Warehouse",
+          "label_el": "",
+          "items": 3210
+        },
+        {
+          "id": 3493,
+          "label_en": "Television",
+          "label_el": "Τηλεόραση",
+          "items": 6855
+        },
+        {
+          "id": 3370,
+          "label_en": "Broadcasting",
+          "label_el": "Ραδιοτηλεοπτική μετάδοση",
+          "items": 5159
+        },
+        {
+          "id": 182,
+          "label_en": "Mechanics",
+          "label_el": "Μηχανική",
+          "items": 3011
+        },
+        {
+          "id": 1793,
+          "label_en": "Coal",
+          "label_el": "Γαιάνθρακας",
+          "items": 5094
+        }
+      ]
+    },
+    {
+      "slug": "politics",
+      "name": "Πολιτική & κοινωνική ιστορία",
+      "parent": null,
+      "sample_relevance": "mixed",
+      "min_score": 3,
+      "require_photo": true,
+      "keywords": [
+        "election",
+        "protest",
+        "demonstration",
+        "parliament",
+        "politician",
+        "Wahl",
+        "manifestation",
+        "εκλογές",
+        "διαδήλωση",
+        "wybory",
+        "verkiezing"
+      ],
+      "estimated": {
+        "all_items": 62732,
+        "images": 23113,
+        "dated_images_1850_1999": 5224,
+        "dated_photos_1850_1999": 2577
+      },
+      "concepts": [
+        {
+          "id": 133,
+          "label_en": "Propaganda",
+          "label_el": "Προπαγάνδα",
+          "items": 12290
+        },
+        {
+          "id": 3472,
+          "label_en": "Revolution",
+          "label_el": "Επανάσταση",
+          "items": 9167
+        },
+        {
+          "id": 3380,
+          "label_en": "Communism",
+          "label_el": "Κομμουνισμός",
+          "items": 3564
+        },
+        {
+          "id": 3373,
+          "label_en": "Censorship",
+          "label_el": "Λογοκρισία",
+          "items": 11329
+        },
+        {
+          "id": 3431,
+          "label_en": "Labor movement",
+          "label_el": "Εργατικό κίνημα",
+          "items": 7762
+        },
+        {
+          "id": 128,
+          "label_en": "Human migration",
+          "label_el": "Ανθρώπινη μετανάστευση",
+          "items": 8623
+        },
+        {
+          "id": 3392,
+          "label_en": "Diaspora",
+          "label_el": "Διασπορά",
+          "items": 3579
+        },
+        {
+          "id": 3390,
+          "label_en": "Deportation",
+          "label_el": "Απέλαση",
+          "items": 3379
+        },
+        {
+          "id": 3487,
+          "label_en": "Social welfare",
+          "label_el": "Κοινωνική πρόνοια",
+          "items": 3461
+        },
+        {
+          "id": 3510,
+          "label_en": "Worker",
+          "label_el": "Εργαζόμενος",
+          "items": 3613
+        }
+      ]
+    }
+  ],
+  "blocked_providers": [
+    "Catwalk Pictures",
+    "Polish National Film Archive"
+  ]
+}
