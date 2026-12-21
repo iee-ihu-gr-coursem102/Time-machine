@@ -1,0 +1,16 @@
+{
+    "name": "time-machine/backend",
+    "description": "Το backend της Χρονομηχανής σε απλή PHP. Ο composer χρειάζεται ΜΟΝΟ για τα tests (PHPUnit).",
+    "type": "project",
+    "require": {
+        "php": ">=8.2",
+        "ext-pdo": "*",
+        "ext-mbstring": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5 || ^11.5"
+    },
+    "scripts": {
+        "test": "phpunit"
+    }
+}

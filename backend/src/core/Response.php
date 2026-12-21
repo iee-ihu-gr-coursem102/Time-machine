@@ -39,12 +39,20 @@ class Response
     }
 
     /**
+     * Το κείμενο JSON που θα σταλεί. Το χρησιμοποιούν η send() και τα tests.
+     */
+    public function body(): string
+    {
+        return json_encode($this->data, JSON_UNESCAPED_UNICODE);
+    }
+
+    /**
      * Στέλνει την απάντηση στον browser.
      */
     public function send(): void
     {
         http_response_code($this->status);
         header('Content-Type: application/json; charset=utf-8');
-        echo json_encode($this->data, JSON_UNESCAPED_UNICODE);
+        echo $this->body();
     }
 }

@@ -28,9 +28,17 @@ class Config
 
     /**
      * Μια ρύθμιση. Αν δεν υπάρχει, επιστρέφει την προεπιλογή.
+     *
+     * Πρώτα κοιτάμε τις μεταβλητές περιβάλλοντος (getenv) και μετά το .env.
+     * Έτσι τα tests μπορούν να πουν «χρησιμοποίησε άλλη βάση» (βλ. phpunit.xml)
+     * χωρίς να αλλάξουμε το .env.
      */
     public function get(string $key, string $default = ''): string
     {
+        $fromEnvironment = getenv($key);
+        if ($fromEnvironment !== false) {
+            return $fromEnvironment;
+        }
         return $this->values[$key] ?? $default;
     }
 
