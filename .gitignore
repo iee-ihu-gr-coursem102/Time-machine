@@ -10,6 +10,7 @@ backend/storage/photos/*
 # Εξαρτήσεις: τις κατεβάζει ο καθένας με composer / npm
 backend/vendor/
 frontend/node_modules/
+backend/.phpunit.result.cache
 
 # Το build του React: φτιάχνεται με npm run build και ανεβαίνει χωριστά
 frontend/dist/
