@@ -20,6 +20,9 @@ ini_set('display_errors', '0');
 // Οι φάκελοι με τις κλάσεις μας, μέσα στο src/. Θα προσθέτουμε κι άλλους.
 const CLASS_FOLDERS = [
     'core',
+    'models',
+    'repositories',
+    'controllers',
 ];
 
 // Ο autoloader: όταν ο κώδικας χρησιμοποιήσει μια κλάση που δεν έχει φορτωθεί,

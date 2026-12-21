@@ -41,6 +41,15 @@ class Database
     }
 
     /**
+     * Εκτελεί ένα INSERT και επιστρέφει το id της νέας γραμμής (το AUTO_INCREMENT της βάσης).
+     */
+    public function insert(string $sql, array $params = []): int
+    {
+        $this->run($sql, $params);
+        return (int) $this->pdo()->lastInsertId();
+    }
+
+    /**
      * Ετοιμάζει το SQL, του δίνει τις τιμές και το εκτελεί.
      */
     private function run(string $sql, array $params): PDOStatement
