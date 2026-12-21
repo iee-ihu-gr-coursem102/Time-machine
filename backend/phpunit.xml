@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  phpunit.xml: οι ρυθμίσεις των tests.
+  Τρέχουν από τον φάκελο backend με:   composer test   (ή: vendor/bin/phpunit)
+
+  Τα tests χρησιμοποιούν ΞΕΧΩΡΙΣΤΗ βάση (timemachine_test), γιατί σε κάθε test
+  αδειάζουν όλους τους πίνακες. Έτσι δεν πειράζουν ποτέ τα κανονικά δεδομένα.
+-->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/bootstrap.php"
+         colors="true">
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+        </testsuite>
+    </testsuites>
+    <php>
+        <env name="APP_ENV" value="testing" force="true"/>
+        <env name="DB_DATABASE" value="timemachine_test" force="true"/>
+    </php>
+</phpunit>
