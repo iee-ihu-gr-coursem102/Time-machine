@@ -3,29 +3,33 @@
 /*
  * App.php
  *
- * Η «καρδιά» του backend. Παίρνει ένα αίτημα, το δίνει στον Router
- * και εγγυάται ότι η απάντηση είναι ΠΑΝΤΑ JSON, ακόμα κι αν κάτι πάει στραβά.
+ * Η «καρδιά» του backend. Για κάθε αίτημα:
+ *   1. ξεκινάει το session (για να ξέρουμε ποιος είναι συνδεδεμένος)
+ *   2. δίνει το αίτημα στον Router
+ *   3. εγγυάται ότι η απάντηση είναι ΠΑΝΤΑ JSON, ακόμα κι αν κάτι πάει στραβά
  */
 
 class App
 {
     private Router $router;
+    private Session $session;
 
-    public function __construct(Router $router)
+    public function __construct(Router $router, Session $session)
     {
         $this->router = $router;
+        $this->session = $session;
     }
 
     public function handle(Request $request): Response
     {
         try {
-            // Η κανονική περίπτωση: ο Router βρίσκει τον handler και αυτός απαντάει
+            $this->session->start($request->isHttps());
             return $this->router->dispatch($request);
         } catch (ApiError $error) {
-            // Ένα «δικό μας» σφάλμα (404, 403...): το στέλνουμε όπως είναι
+            // Ένα «δικό μας» σφάλμα (401, 404, 422...): το στέλνουμε όπως είναι
             return $error->toResponse();
         } catch (Throwable $error) {
-            // Οτιδήποτε άλλο είναι bug. Γράφουμε τις λεπτομέρειες στο log (στο terminal)...
+            // Οτιδήποτε άλλο είναι bug. Γράφουμε τις λεπτομέρειες στο log...
             error_log((string) $error);
             // ...και στον χρήστη στέλνουμε μόνο ένα γενικό μήνυμα
             return Response::json(['message' => 'Κάτι πήγε στραβά στον server.'], 500);

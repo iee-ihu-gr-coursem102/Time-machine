@@ -17,9 +17,11 @@ class Routes
         $router->add('GET', '/api/ping', [$health, 'ping']);
 
         // ---------------- Λογαριασμοί ----------------
-        // ΔΟΚΙΜΑΣΤΙΚΟ (μάθημα 6): θα φύγει στο μάθημα 7
-        $users = $services->userController();
-        $router->add('GET', '/api/test/users/{id}', [$users, 'show']);
+        $auth = $services->authController();
+        $router->add('POST', '/api/auth/register', [$auth, 'register']);
+        $router->add('POST', '/api/auth/login', [$auth, 'login']);
+        $router->add('GET', '/api/auth/me', [$auth, 'me']);
+        $router->add('POST', '/api/auth/logout', [$auth, 'logout']);
 
         // ---------------- Παιχνίδι ----------------
         $games = $services->gameController();

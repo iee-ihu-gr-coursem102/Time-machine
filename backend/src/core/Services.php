@@ -4,21 +4,27 @@
  * Services.php
  *
  * Το ΜΟΝΟ σημείο που φτιάχνει τα αντικείμενα της εφαρμογής και τα «δένει» μεταξύ τους.
- * Κάθε κλάση παίρνει έτοιμα όσα χρειάζεται στον constructor της (dependency injection),
- * και δεν φτιάχνει ποτέ μόνη της με new τα αντικείμενα από τα οποία εξαρτάται.
+ * Κάθε κλάση παίρνει έτοιμα όσα χρειάζεται στον constructor της (dependency injection).
+ *
+ * Οι ιδιότητες είναι public readonly: απ' έξω μπορούμε να τις ΔΙΑΒΑΣΟΥΜΕ
+ * (π.χ. $services->users στα tests), αλλά κανείς δεν μπορεί να τις αλλάξει.
  */
 
 class Services
 {
-    private Config $config;
-    private Database $db;
-    private UserRepository $users;
+    public readonly Config $config;
+    public readonly Database $db;
+    public readonly Session $session;
+    public readonly UserRepository $users;
+    public readonly Auth $auth;
 
     public function __construct(string $envFile)
     {
         $this->config = new Config($envFile);
         $this->db = new Database($this->config);
+        $this->session = new Session();
         $this->users = new UserRepository($this->db);
+        $this->auth = new Auth($this->session, $this->users);
     }
 
     /**
@@ -28,23 +34,23 @@ class Services
     {
         $router = new Router();
         Routes::register($router, $this);
-        return new App($router);
+        return new App($router, $this->session);
     }
 
     // ---------------- Controllers ----------------
 
     public function healthController(): HealthController
     {
-        return new HealthController();
+        return new HealthController($this->auth);
     }
 
-    public function userController(): UserController
+    public function authController(): AuthController
     {
-        return new UserController($this->users);
+        return new AuthController($this->auth, $this->users);
     }
 
     public function gameController(): GameController
     {
-        return new GameController();
+        return new GameController($this->auth);
     }
 }

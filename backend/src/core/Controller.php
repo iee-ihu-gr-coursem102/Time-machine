@@ -5,12 +5,27 @@
  *
  * Η «μητέρα» κλάση όλων των controllers. Είναι abstract: δεν φτιάχνουμε ποτέ
  * new Controller(), μόνο κλάσεις που την κληρονομούν (extends Controller).
- * Εδώ μπαίνει ό,τι χρειάζονται ΟΛΟΙ οι controllers. Στο μάθημα 7 θα προστεθεί
- * η user(): «ποιος είναι συνδεδεμένος».
+ * Εδώ μπαίνει ό,τι χρειάζονται ΟΛΟΙ οι controllers.
  */
 
 abstract class Controller
 {
+    // protected: το βλέπουν και οι κλάσεις που κληρονομούν αυτήν
+    protected Auth $auth;
+
+    public function __construct(Auth $auth)
+    {
+        $this->auth = $auth;
+    }
+
+    /**
+     * Ο συνδεδεμένος χρήστης. Αν δεν είναι κανείς: σφάλμα 401.
+     */
+    protected function user(): User
+    {
+        return $this->auth->requireUser();
+    }
+
     /**
      * Απάντηση JSON (συντομογραφία, για να μη γράφουμε παντού Response::json).
      */
