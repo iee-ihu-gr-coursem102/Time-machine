@@ -9,7 +9,7 @@
 - `docs/api.md`: όλα τα endpoints και το JSON τους
 - `deploy/`: οδηγίες για ανέβασμα σε server
 
-## Τοπικά (Laragon)
+## Τοπικά
 
     php -S 127.0.0.1:8000 -t backend/public
 
