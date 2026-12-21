@@ -22,3 +22,12 @@ CREATE TABLE IF NOT EXISTS users (
     PRIMARY KEY (id),
     UNIQUE KEY users_email_unique (email)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Προσπάθειες σύνδεσης και εγγραφής, για το όριο του RateLimiter (μάθημα 8)
+CREATE TABLE IF NOT EXISTS rate_limits (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    limit_key VARCHAR(100) NOT NULL,             -- π.χ. "login:127.0.0.1"
+    created_at TIMESTAMP NOT NULL,
+    PRIMARY KEY (id),
+    KEY rate_limits_key_index (limit_key)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

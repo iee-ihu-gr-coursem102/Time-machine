@@ -10,13 +10,15 @@ class AuthController extends Controller
 {
     private Database $db;
     private UserRepository $users;
+    private RateLimiter $rateLimiter;
 
-    public function __construct(Auth $auth, Database $db, UserRepository $users)
+    public function __construct(Auth $auth, Database $db, UserRepository $users, RateLimiter $rateLimiter)
     {
         // ο constructor της «μητέρας» (Controller) κρατάει το $auth
         parent::__construct($auth);
         $this->db = $db;
         $this->users = $users;
+        $this->rateLimiter = $rateLimiter;
     }
 
     /**
@@ -35,6 +37,7 @@ class AuthController extends Controller
      */
     public function register(Request $request): Response
     {
+        $this->rateLimiter->hit('register', $request->ip(), 10, 60);
         $this->checkRegisterForm($request);
 
         $user = $this->users->create(
@@ -52,6 +55,7 @@ class AuthController extends Controller
      */
     public function login(Request $request): Response
     {
+        $this->rateLimiter->hit('login', $request->ip(), 10, 60);
         $form = new Validator($request->body(), $this->db);
         $form->required('email', 'email');
         $form->email('email', 'email');

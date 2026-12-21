@@ -13,6 +13,7 @@
 class Services
 {
     public readonly Config $config;
+    public readonly Clock $clock;
     public readonly Database $db;
     public readonly Session $session;
     public readonly UserRepository $users;
@@ -21,6 +22,7 @@ class Services
     public function __construct(string $envFile)
     {
         $this->config = new Config($envFile);
+        $this->clock = new Clock();
         $this->db = new Database($this->config);
         $this->session = new Session();
         $this->users = new UserRepository($this->db);
@@ -46,7 +48,8 @@ class Services
 
     public function authController(): AuthController
     {
-        return new AuthController($this->auth, $this->db, $this->users);
+        $rateLimiter = new RateLimiter($this->db, $this->clock);
+        return new AuthController($this->auth, $this->db, $this->users, $rateLimiter);
     }
 
     public function gameController(): GameController
