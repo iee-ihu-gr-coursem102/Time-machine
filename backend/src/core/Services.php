@@ -46,7 +46,7 @@ class Services
 
     public function authController(): AuthController
     {
-        return new AuthController($this->auth, $this->users);
+        return new AuthController($this->auth, $this->db, $this->users);
     }
 
     public function gameController(): GameController

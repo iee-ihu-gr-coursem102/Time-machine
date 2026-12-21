@@ -10,6 +10,9 @@
 
 class UserRepository
 {
+    // το χρώμα που παίρνει ο παίκτης αν δεν διαλέξει δικό του
+    public const DEFAULT_COLOR = '#e8a33d';
+
     private Database $db;
 
     public function __construct(Database $db)
@@ -37,12 +40,16 @@ class UserRepository
 
     /**
      * Νέος χρήστης. Ο κωδικός αποθηκεύεται ΜΟΝΟ ως hash.
+     * Αν δεν δοθεί χρώμα (null ή κενό), παίρνει το DEFAULT_COLOR.
      */
-    public function create(string $name, string $email, string $password): User
+    public function create(string $name, string $email, string $password, ?string $color = null): User
     {
+        if (empty($color)) {
+            $color = self::DEFAULT_COLOR;
+        }
         $id = $this->db->insert(
-            'INSERT INTO users (name, email, password) VALUES (?, ?, ?)',
-            [$name, $email, password_hash($password, PASSWORD_DEFAULT)]
+            'INSERT INTO users (name, email, password, color) VALUES (?, ?, ?, ?)',
+            [$name, $email, password_hash($password, PASSWORD_DEFAULT), $color]
         );
         return $this->findById($id);
     }

@@ -8,12 +8,14 @@
 
 class AuthController extends Controller
 {
+    private Database $db;
     private UserRepository $users;
 
-    public function __construct(Auth $auth, UserRepository $users)
+    public function __construct(Auth $auth, Database $db, UserRepository $users)
     {
         // ο constructor της «μητέρας» (Controller) κρατάει το $auth
         parent::__construct($auth);
+        $this->db = $db;
         $this->users = $users;
     }
 
@@ -23,25 +25,14 @@ class AuthController extends Controller
      */
     public function register(Request $request): Response
     {
-        $name = trim((string) $request->input('name', ''));
-        $email = trim((string) $request->input('email', ''));
-        $password = (string) $request->input('password', '');
+        $this->checkRegisterForm($request);
 
-        // Απλοί έλεγχοι. Στο μάθημα 8 θα γίνουν «σωστά» με την κλάση Validator.
-        if ($name === '' || $email === '' || $password === '') {
-            throw new ApiError(422, 'Συμπλήρωσε όνομα, email και κωδικό.');
-        }
-        if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
-            throw new ApiError(422, 'Το email δεν είναι έγκυρο.');
-        }
-        if (mb_strlen($password) < 8) {
-            throw new ApiError(422, 'Ο κωδικός πρέπει να έχει τουλάχιστον 8 χαρακτήρες.');
-        }
-        if ($this->users->findByEmail($email) !== null) {
-            throw new ApiError(422, 'Αυτό το email χρησιμοποιείται ήδη.');
-        }
-
-        $user = $this->users->create($name, $email, $password);
+        $user = $this->users->create(
+            trim($request->input('name')),
+            trim($request->input('email')),
+            $request->input('password'),
+            $request->input('color')
+        );
         $this->auth->logIn($user);
         return $this->json(['user' => $user->publicData()], 201);
     }
@@ -51,18 +42,18 @@ class AuthController extends Controller
      */
     public function login(Request $request): Response
     {
-        $email = trim((string) $request->input('email', ''));
-        $password = (string) $request->input('password', '');
+        $form = new Validator($request->body(), $this->db);
+        $form->required('email', 'email');
+        $form->email('email', 'email');
+        $form->required('password', 'κωδικός');
+        $form->stopIfErrors();
 
-        $user = $this->users->findByEmail($email);
-        // Δεν λέμε ΠΟΙΟ από τα δύο είναι λάθος, για να μη μαθαίνει κάποιος ποια email υπάρχουν
-        if ($user === null || !$user->checkPassword($password)) {
-            throw new ApiError(422, 'Λάθος email ή κωδικός.');
-        }
+        $email = trim($request->input('email'));
+        $user = $this->findByEmailAndPassword($email, (string) $request->input('password'));
         if ($user->isBanned()) {
-            throw new ApiError(422, 'Ο λογαριασμός έχει απενεργοποιηθεί.');
+            $message = 'Ο λογαριασμός έχει απενεργοποιηθεί.';
+            throw new ApiError(422, $message, ['email' => [$message]]);
         }
-
         $this->auth->logIn($user);
         return $this->json(['user' => $user->publicData()]);
     }
@@ -85,5 +76,38 @@ class AuthController extends Controller
         $this->user();          // μόνο όποιος είναι συνδεδεμένος (αλλιώς 401)
         $this->auth->logOut();
         return $this->json(['ok' => true]);
+    }
+
+    /**
+     * Οι έλεγχοι της φόρμας εγγραφής. Αν βρεθεί λάθος, σταματάει με 422.
+     */
+    private function checkRegisterForm(Request $request): void
+    {
+        $form = new Validator($request->body(), $this->db);
+        $form->required('name', 'όνομα');
+        $form->length('name', 'όνομα', 2, 40);
+        $form->required('email', 'email');
+        $form->email('email', 'email');
+        $form->length('email', 'email', 3, 255);
+        $form->unique('email', 'email', 'users', 'email');
+        $form->required('password', 'κωδικός');
+        $form->length('password', 'κωδικός', 8, 255);
+        $form->same('password', 'password_confirmation', 'κωδικός');
+        $form->pattern('color', 'χρώμα', '/^#[0-9a-fA-F]{6}$/');
+        $form->stopIfErrors();
+    }
+
+    /**
+     * Ο χρήστης με αυτό το email και αυτόν τον κωδικό. Αν δεν ταιριάζουν: 422.
+     * Δεν λέμε ΠΟΙΟ από τα δύο είναι λάθος, για να μη μαθαίνει κάποιος ποια email υπάρχουν.
+     */
+    private function findByEmailAndPassword(string $email, string $password): User
+    {
+        $user = $this->users->findByEmail($email);
+        if ($user === null || !$user->checkPassword($password)) {
+            $message = 'Λάθος email ή κωδικός.';
+            throw new ApiError(422, $message, ['email' => [$message]]);
+        }
+        return $user;
     }
 }
