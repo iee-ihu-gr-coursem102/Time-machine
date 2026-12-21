@@ -10,6 +10,7 @@
 | POST | /api/auth/login | `email, password` | `{"user": {...}}` ή 422 / 429 | έτοιμο |
 | GET | /api/auth/me | | `{"user": {...}}` ή `{"user": null}` | έτοιμο |
 | POST | /api/auth/logout | | `{"ok": true}` ή 401 | έτοιμο |
+| GET | /api/categories | | `{"categories": [{"id", "slug", "name", "parentId"}]}` ή 401 | έτοιμο |
 | GET | /api/games/{code}/check | | `{"code": "ABC123", "valid": true}` ή 422 | έτοιμο |
 
 Ο χρήστης (`user`) είναι πάντα: `{"id", "name", "email", "color", "role"}`. Ποτέ ο κωδικός.

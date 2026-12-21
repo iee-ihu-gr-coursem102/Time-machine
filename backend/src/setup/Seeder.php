@@ -82,8 +82,9 @@ class Seeder
     {
         $email = $this->config->get('ADMIN_EMAIL');
         $password = $this->config->get('ADMIN_PASSWORD');
-        if (empty($email) || empty($password))
+        if (empty($email) || empty($password)) {
             return false;
+        }
         $this->users->saveAccount($email, 'Διαχειριστής', '#8c2f28', $password, User::ADMIN);
         return true;
     }

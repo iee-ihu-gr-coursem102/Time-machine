@@ -64,6 +64,11 @@ class Services
         return new AuthController($this->auth, $this->db, $this->users, $rateLimiter);
     }
 
+    public function categoryController(): CategoryController
+    {
+        return new CategoryController($this->auth, $this->categories);
+    }
+
     public function gameController(): GameController
     {
         return new GameController($this->auth);

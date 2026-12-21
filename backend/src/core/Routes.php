@@ -27,5 +27,9 @@ class Routes
         // ---------------- Παιχνίδι ----------------
         $games = $services->gameController();
         $router->add('GET', '/api/games/{code}/check', [$games, 'checkCode']);
+
+        // ---------------- Κατηγορίες ----------------
+        $categories = $services->categoryController();
+        $router->add('GET', '/api/categories', [$categories, 'list']);
     }
 }
