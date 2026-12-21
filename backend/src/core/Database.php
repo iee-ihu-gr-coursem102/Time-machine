@@ -8,6 +8,8 @@
  *
  *   $db->one('SELECT * FROM users WHERE id = ?', [5]);     // μία γραμμή ή null
  *   $db->all('SELECT * FROM categories');                  // όλες οι γραμμές
+ *   $db->value('SELECT COUNT(*) FROM users');              // μία τιμή
+ *   $db->run('DELETE FROM rate_limits WHERE ...', [...]);  // εντολή χωρίς αποτέλεσμα
  */
 
 class Database
@@ -50,9 +52,19 @@ class Database
     }
 
     /**
-     * Ετοιμάζει το SQL, του δίνει τις τιμές και το εκτελεί.
+     * Η πρώτη στήλη της πρώτης γραμμής (π.χ. το αποτέλεσμα ενός COUNT), ή null αν δεν υπάρχει.
      */
-    private function run(string $sql, array $params): PDOStatement
+    public function value(string $sql, array $params = []): mixed
+    {
+        $value = $this->run($sql, $params)->fetchColumn();
+        return ($value === false) ? null : $value;
+    }
+
+    /**
+     * Ετοιμάζει το SQL, του δίνει τις τιμές και το εκτελεί.
+     * Είναι public: τη χρησιμοποιούμε και μόνη της για INSERT, UPDATE, DELETE.
+     */
+    public function run(string $sql, array $params = []): PDOStatement
     {
         $statement = $this->pdo()->prepare($sql);   // 1. το SQL με τα ? πάει μόνο του
         $statement->execute($params);               // 2. οι τιμές πάνε χωριστά
