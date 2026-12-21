@@ -13,17 +13,21 @@ class App
 {
     private Router $router;
     private Session $session;
+    private Csrf $csrf;
 
-    public function __construct(Router $router, Session $session)
+    public function __construct(Router $router, Session $session, Csrf $csrf)
     {
         $this->router = $router;
         $this->session = $session;
+        $this->csrf = $csrf;
     }
 
     public function handle(Request $request): Response
     {
         try {
             $this->session->start($request->isHttps());
+            $this->csrf->prepareToken($request);
+            $this->csrf->check($request);
             return $this->router->dispatch($request);
         } catch (ApiError $error) {
             // Ένα «δικό μας» σφάλμα (401, 404, 422...): το στέλνουμε όπως είναι

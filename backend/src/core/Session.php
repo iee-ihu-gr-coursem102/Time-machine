@@ -81,18 +81,23 @@ class Session
     }
 
     /**
-     * Σβήνει όλο το session (αποσύνδεση) και ξεκινάει ένα καινούργιο, άδειο.
+     * Σβήνει όλο το session (αποσύνδεση) και ξεκινάει ένα καινούργιο.
+     * Κρατάμε μόνο το CSRF token: ο browser έχει ακόμα το ίδιο cookie XSRF-TOKEN,
+     * και χωρίς αυτό η επόμενη σύνδεση θα έπαιρνε 419.
      */
     public function destroy(): void
     {
+        $csrfToken = $this->get('csrf_token');
         $_SESSION = [];
-        if ($this->isCli) {
-            return;
+        if (!$this->isCli) {
+            $this->reopen();
+            session_destroy();
+            session_id(session_create_id());
+            session_start(['read_and_close' => true]);
         }
-        $this->reopen();
-        session_destroy();
-        session_id(session_create_id());
-        session_start(['read_and_close' => true]);
+        if ($csrfToken !== null) {
+            $this->set('csrf_token', $csrfToken);
+        }
     }
 
     /**

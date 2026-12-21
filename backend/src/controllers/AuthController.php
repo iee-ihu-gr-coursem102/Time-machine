@@ -20,6 +20,16 @@ class AuthController extends Controller
     }
 
     /**
+     * GET /api/csrf-cookie
+     * Δεν κάνει τίποτα άλλο: η App έχει ήδη στείλει το cookie XSRF-TOKEN.
+     * Το καλεί το React μία φορά στην αρχή.
+     */
+    public function csrfCookie(Request $request): Response
+    {
+        return $this->json(['ok' => true]);
+    }
+
+    /**
      * POST /api/auth/register
      * Νέος λογαριασμός. Μετά την εγγραφή ο χρήστης είναι αμέσως συνδεδεμένος.
      */

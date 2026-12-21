@@ -34,7 +34,7 @@ class Services
     {
         $router = new Router();
         Routes::register($router, $this);
-        return new App($router, $this->session);
+        return new App($router, $this->session, new Csrf($this->session));
     }
 
     // ---------------- Controllers ----------------

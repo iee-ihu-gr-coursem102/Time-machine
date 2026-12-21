@@ -125,6 +125,14 @@ class Request
         return (string) ($this->headers[strtolower($name)] ?? '');
     }
 
+    /**
+     * Αλλάζει κάτι αυτό το αίτημα; (όλες οι μέθοδοι εκτός από GET και HEAD). Σε αυτά ελέγχουμε το CSRF token.
+     */
+    public function changesData(): bool
+    {
+        return $this->method !== 'GET' && $this->method !== 'HEAD';
+    }
+
     public function ip(): string
     {
         return $this->ip;
