@@ -63,3 +63,51 @@ CREATE TABLE IF NOT EXISTS category_concepts (
     CONSTRAINT category_concepts_category_id_foreign
         FOREIGN KEY (category_id) REFERENCES categories (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------- Φωτογραφίες (μάθημα 11) ----------------
+-- μουσεία και αρχεία (φορείς). trust: trusted, neutral ή blocked
+CREATE TABLE IF NOT EXISTS providers (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    name VARCHAR(255) NOT NULL,
+    trust VARCHAR(10) NOT NULL DEFAULT 'neutral',
+    created_at TIMESTAMP NULL DEFAULT NULL,
+    updated_at TIMESTAMP NULL DEFAULT NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY providers_name_unique (name)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS photos (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    europeana_id VARCHAR(255) NOT NULL, -- π.χ. "/2021672/resource_document_mauritshuis_670"
+    title VARCHAR(500) NOT NULL,
+    year SMALLINT UNSIGNED NOT NULL,
+    decade SMALLINT UNSIGNED NOT NULL, -- π.χ. 1950 (για να διαλέγουμε γρήγορα ανά δεκαετία)
+    country VARCHAR(80) NULL DEFAULT NULL,
+    provider_id BIGINT UNSIGNED NULL DEFAULT NULL,
+    rights VARCHAR(255) NULL DEFAULT NULL, -- η άδεια χρήσης
+    europeana_url VARCHAR(500) NOT NULL,
+    image_source_url VARCHAR(1000) NOT NULL, -- από πού κατεβαίνει η εικόνα
+    image_path VARCHAR(255) NULL DEFAULT NULL, -- πού την κρατάμε εμείς (μέσα στο storage/)
+    created_at TIMESTAMP NULL DEFAULT NULL,
+    updated_at TIMESTAMP NULL DEFAULT NULL,
+    status VARCHAR(10) NOT NULL DEFAULT 'active', -- active, excluded (από αναφορές) ή broken (δεν κατεβαίνει)
+    report_count INT UNSIGNED NOT NULL DEFAULT 0,
+    times_played INT UNSIGNED NOT NULL DEFAULT 0,
+    PRIMARY KEY (id),
+    UNIQUE KEY photos_europeana_id_unique (europeana_id),
+    KEY photos_status_decade_index (status, decade),
+    CONSTRAINT photos_provider_id_foreign 
+        FOREIGN KEY (provider_id) REFERENCES providers (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- σε ποιες κατηγορίες ανήκει κάθε φωτογραφία (σχέση πολλά-προς-πολλά)
+CREATE TABLE IF NOT EXISTS photo_category (
+    photo_id BIGINT UNSIGNED NOT NULL,
+    category_id BIGINT UNSIGNED NOT NULL,
+    relevance_score TINYINT UNSIGNED NOT NULL, -- οι πόντοι του RelevanceScorer
+    PRIMARY KEY (photo_id, category_id),
+    CONSTRAINT photo_category_category_id_foreign 
+        FOREIGN KEY (category_id) REFERENCES categories (id) ON DELETE CASCADE,
+    CONSTRAINT photo_category_photo_id_foreign 
+        FOREIGN KEY (photo_id) REFERENCES photos (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
