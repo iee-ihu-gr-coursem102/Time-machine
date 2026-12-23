@@ -39,12 +39,12 @@ class ProviderRepository
     }
     /**
      * Τα ονόματα των μπλοκαρισμένων φορέων (για να τους αποκλείσουμε από την αναζήτηση).
-
-     *public function blockedNames(): array
-     *{
-     *return $this->db->column('SELECT name FROM providers WHERE trust = ?', [self::BLOCKED]);
-     *}
      */
+    public function blockedNames(): array
+    {
+        return $this->db->column('SELECT name FROM providers WHERE trust = ?', [self::BLOCKED]);
+    }
+
     /**
      * Μπλοκάρει έναν φορέα (τον φτιάχνει αν δεν υπάρχει).
      */

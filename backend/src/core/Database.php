@@ -43,6 +43,14 @@ class Database
     }
 
     /**
+     * Όλες οι τιμές μιας στήλης (π.χ. λίστα ονομάτων) ως πίνακας.
+     */
+    public function column(string $sql, array $params = []): array
+    {
+        return $this->run($sql, $params)->fetchAll(PDO::FETCH_COLUMN);
+    }
+
+    /**
      * Εκτελεί ένα INSERT και επιστρέφει το id της νέας γραμμής (το AUTO_INCREMENT της βάσης).
      */
     public function insert(string $sql, array $params = []): int

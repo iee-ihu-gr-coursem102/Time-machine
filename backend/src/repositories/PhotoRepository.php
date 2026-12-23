@@ -40,16 +40,17 @@ class PhotoRepository
     }
     /**
      * Η φωτογραφία του γύρου $number ενός παιχνιδιού.
-
-     *public function ofRound(Game $game, int $number): ?Photo
-     *{
-     *$row = $this->db->one(
-     *'SELECT p.* FROM rounds r JOIN photos p ON p.id = r.photo_id WHERE r.game_id = ? AND r.number = ?',
-     *[$game->id(), $number]
-     *);
-     *return $row === null ? null : new Photo($row);
-     *}
      */
+    public function ofRound(Game $game, int $number): ?Photo
+    {
+        $row = $this->db->one(
+            'SELECT p.* FROM rounds r JOIN photos p ON p.id = r.photo_id WHERE r.game_id = ? AND r.number = ?',
+            [$game->id(), $number]
+        );
+        return $row === null ? null : new Photo($row);
+    }
+
+
     /**
      * Πολλές γραμμές του πίνακα γίνονται λίστα από αντικείμενα Photo.
      */
@@ -133,23 +134,26 @@ class PhotoRepository
     /**
      * Γράφει μια φωτογραφία της Europeana: νέα, ή ενημέρωση αν την έχουμε ήδη
      * (το europeana_id είναι μοναδικό). Επιστρέφει το id της στη βάση μας.
-
-     *public function saveFromEuropeana(EuropeanaItem $item, int $providerId): int
-     *{
-     *$values = array_merge($item->photoValues(), [$providerId, $this->clock->dateTime(),
-     *$this->clock->dateTime()]);
-     *$this->db->run(
-     *'INSERT INTO photos (europeana_id, title, year, decade, country, rights, europeana_url,
-     *image_source_url,
-     *provider_id, created_at, updated_at)
-     *VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-     *ON DUPLICATE KEY UPDATE title = VALUES(title), year = VALUES(year), decade = VALUES(decade),
-     *updated_at = VALUES(updated_at)',
-     *$values
-     *);
-     *return (int) $this->db->value('SELECT id FROM photos WHERE europeana_id = ?', [$item->id()]);
-     *}
      */
+    public function saveFromEuropeana(EuropeanaItem $item, int $providerId): int
+    {
+        $values = array_merge($item->photoValues(), [
+            $providerId,
+            $this->clock->dateTime(),
+            $this->clock->dateTime()
+        ]);
+        $this->db->run(
+            'INSERT INTO photos (europeana_id, title, year, decade, country, rights, europeana_url,
+     image_source_url,
+     provider_id, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+     ON DUPLICATE KEY UPDATE title = VALUES(title), year = VALUES(year), decade = VALUES(decade),
+     updated_at = VALUES(updated_at)',
+            $values
+        );
+        return (int) $this->db->value('SELECT id FROM photos WHERE europeana_id = ?', [$item->id()]);
+    }
+
     /**
      * Συνδέει τη φωτογραφία με μια κατηγορία, με τους πόντους σχετικότητας.
      * Αν υπάρχει ήδη η σύνδεση, απλώς αλλάζουμε τους πόντους.
