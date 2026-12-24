@@ -13,6 +13,7 @@ class Services
     public readonly Config $config;
     public readonly Clock $clock;
     public readonly Database $db;
+    public readonly HttpClient $http;
     public readonly Session $session;
     public readonly Auth $auth;
     // ---------------- repositories (ένα για κάθε πίνακα ή ομάδα πινάκων)
@@ -20,16 +21,27 @@ class Services
     public readonly CategoryRepository $categories;
     public readonly PhotoRepository $photos;
     public readonly ProviderRepository $providers;
+    // ---------------- Europeana και εικόνες
+    public readonly EuropeanaClient $europeana;
+    public readonly PhotoHarvester $harvester;
+    public readonly ConceptSync $conceptSync;
     public readonly Seeder $seeder;
-    public function __construct(string $envFile)
+    /**
+     * @param string $envFile το αρχείο .env
+     * @param HttpClient|null $http με τι κατεβάζουμε από το internet. Στα tests δίνουμε
+     * ένα FakeHttpClient· κανονικά (null) το CurlHttpClient.
+     */
+    public function __construct(string $envFile, ?HttpClient $http = null)
     {
         // ο φάκελος backend/ (δύο φακέλους πάνω από το src/core)
         $backend = dirname(__DIR__, 2);
         $this->config = new Config($envFile);
         $this->clock = new Clock();
         $this->db = new Database($this->config);
+        $this->http = $http ?? new CurlHttpClient();
         $this->session = new Session();
         $this->buildRepositories();
+        $this->buildEuropeana($this->config->get('STORAGE_PATH', $backend . '/storage'));
         $this->seeder = new Seeder(
             $this->db,
             $this->config,
@@ -56,8 +68,16 @@ class Services
         $this->providers = new ProviderRepository($this->db, $this->clock);
         $this->auth = new Auth($this->session, $this->users);
     }
+    private function buildEuropeana(string $storage): void
+    {
+        // ο φάκελος των εικόνων ($storage) θα τον χρειαστούμε στο μάθημα 13
+        $this->europeana = new EuropeanaClient($this->http, $this->config);
+        $this->harvester = new PhotoHarvester($this->europeana, $this->photos, $this->providers, new
+            RelevanceScorer());
+        $this->conceptSync = new ConceptSync($this->europeana, $this->categories);
+    }
     /**
-     *  Ένα νέο όριο προσπαθειών (για τους controllers που το χρειάζονται).
+     * Ένα νέο όριο προσπαθειών (για τους controllers που το χρειάζονται).
      */
     private function rateLimiter(): RateLimiter
     {
