@@ -13,6 +13,7 @@ class Services
     public readonly Config $config;
     public readonly Clock $clock;
     public readonly Database $db;
+    public readonly Logger $logger;
     public readonly HttpClient $http;
     public readonly Session $session;
     public readonly Auth $auth;
@@ -23,6 +24,7 @@ class Services
     public readonly ProviderRepository $providers;
     // ---------------- Europeana και εικόνες
     public readonly EuropeanaClient $europeana;
+    public readonly ImageStore $images;
     public readonly PhotoHarvester $harvester;
     public readonly ConceptSync $conceptSync;
     public readonly Seeder $seeder;
@@ -38,6 +40,7 @@ class Services
         $this->config = new Config($envFile);
         $this->clock = new Clock();
         $this->db = new Database($this->config);
+        $this->logger = new Logger($backend . '/storage/logs');
         $this->http = $http ?? new CurlHttpClient();
         $this->session = new Session();
         $this->buildRepositories();
@@ -58,7 +61,14 @@ class Services
     {
         $router = new Router();
         Routes::register($router, $this);
-        return new App($router, $this->session, new Csrf($this->session));
+        return new App(
+            $router,
+            $this->session,
+            new Csrf($this->session),
+            $this->db,
+            $this->logger,
+            $this->config
+        );
     }
     private function buildRepositories(): void
     {
@@ -70,8 +80,8 @@ class Services
     }
     private function buildEuropeana(string $storage): void
     {
-        // ο φάκελος των εικόνων ($storage) θα τον χρειαστούμε στο μάθημα 13
         $this->europeana = new EuropeanaClient($this->http, $this->config);
+        $this->images = new ImageStore($this->http, $this->photos, $storage);
         $this->harvester = new PhotoHarvester($this->europeana, $this->photos, $this->providers, new
             RelevanceScorer());
         $this->conceptSync = new ConceptSync($this->europeana, $this->categories);
