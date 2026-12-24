@@ -58,8 +58,28 @@ class Database
     {
         return $this->run($sql, $params)->fetchAll(PDO::FETCH_COLUMN);
     }
+    /*
+* Transactions: πολλές αλλαγές που γίνονται «όλες μαζί ή καμία».
+* $db->begin(); ...αλλαγές... $db->commit();
+* Αν στο ενδιάμεσο γίνει σφάλμα, η App καλεί το rollBackIfOpen()
+* και ακυρώνονται όλες οι αλλαγές.
+*/
+    public function begin(): void
+    {
+        $this->pdo()->beginTransaction();
+    }
+    public function commit(): void
+    {
+        $this->pdo()->commit();
+    }
+    public function rollBackIfOpen(): void
+    {
+        if ($this->pdo !== null && $this->pdo->inTransaction()) {
+            $this->pdo->rollBack();
+        }
+    }
     /**
-     *  Τα ? για ένα «IN (...)»: για 3 τιμές επιστρέφει "?, ?, ?".
+     * Τα ? για ένα «IN (...)»: για 3 τιμές επιστρέφει "?, ?, ?".
      */
     public function questionMarks(array $list): string
     {
@@ -81,16 +101,13 @@ class Database
     private function pdo(): PDO
     {
         if ($this->pdo === null) {
-            $this->pdo = new PDO(
-                $this->dsn(),
-                $this->config->get('DB_USERNAME'),
-                $this->config->get('DB_PASSWORD'),
-                [
-                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, // λάθος στο SQL → εξαίρεση (την πιάνει η App)
-                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, // γραμμές ως ['στήλη' => τιμή]
-                    PDO::ATTR_EMULATE_PREPARES => false, // αληθινά prepared statements στη MySQL
-                ]
-            );
+            $this->pdo = new PDO($this->dsn(), $this->config->get('DB_USERNAME'), $this->config->get(
+                'DB_PASSWORD'
+            ), [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, // λάθος στο SQL → εξαίρεση (την πιάνει η App)
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, // γραμμές ως ['στήλη' => τιμή]
+                PDO::ATTR_EMULATE_PREPARES => false, // αληθινά prepared statements στη MySQL
+            ]);
             // Και η βάση σε UTC, όπως η PHP (start.php)
             $this->pdo->exec("SET time_zone = '+00:00'");
         }

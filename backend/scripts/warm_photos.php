@@ -19,8 +19,9 @@ if ($services->config->get('EUROPEANA_API_KEY', '') === '') {
     exit(1);
 }
 // διαβάζουμε τις επιλογές της γραμμής εντολών (το : σημαίνει ότι η επιλογή παίρνει τιμή)
-$options = getopt('', ['category:', 'per-decade:']);
+$options = getopt('', ['category:', 'per-decade:', 'images:']);
 $perDecade = (int) ($options['per-decade'] ?? 30);
+$imageCount = (int) ($options['images'] ?? 0);
 // αν δόθηκε μία φορά το --category, το getopt δίνει κείμενο, αν δόθηκε πολλές, πίνακα
 $slugs = isset($options['category']) ? (array) $options['category'] : [];
 $harvester = $services->harvester;
@@ -29,3 +30,14 @@ foreach ($services->categories->forHarvest($slugs) as $category) {
     $harvester->harvestCategory($category, $perDecade);
 }
 echo 'Τέλος: είδαμε ' . $harvester->seen() . ' τεκμήρια, κρατήσαμε ' . $harvester->saved() . ".\n";
+// προαιρετικά κατεβάζουμε από πριν μερικές εικόνες, για να ξεκινάνε πιο γρήγορα τα πρώτα παιχνίδια
+if ($imageCount > 0) {
+    $photos = $services->photos->randomWithoutImage($imageCount);
+    $ok = 0;
+    foreach ($photos as $photo) {
+        if ($services->images->ensure($photo)) {
+            $ok++;
+        }
+    }
+    echo "Εικόνες: κατέβηκαν $ok από " . count($photos) . ".\n";
+}
