@@ -20,6 +20,7 @@ ini_set('display_errors', '0');
 // Οι φάκελοι με τις κλάσεις μας, μέσα στο src/. Θα προσθέτουμε κι άλλους.
 const CLASS_FOLDERS = [
     'core',
+    'europeana',
     'models',
     'repositories',
     'setup',

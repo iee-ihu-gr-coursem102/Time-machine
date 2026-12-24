@@ -31,10 +31,13 @@ abstract class TestCase extends PHPUnitTestCase
     protected Services $services;
     // συντόμευση για το $this->services->db
     protected Database $db;
+    // το «ψεύτικο» internet των tests (βλ. FakeHttpClient.php)
+    protected FakeHttpClient $http;
     protected function setUp(): void
     {
         parent::setUp();
-        $this->services = new Services(TEST_ENV_FILE);
+        $this->http = new FakeHttpClient();
+        $this->services = new Services(TEST_ENV_FILE, $this->http);
         $this->db = $this->services->db;
         $_SESSION = [];
         // με το FOREIGN_KEY_CHECKS = 0 μπορούμε να αδειάσουμε τους πίνακες με όποια σειρά θέλουμε

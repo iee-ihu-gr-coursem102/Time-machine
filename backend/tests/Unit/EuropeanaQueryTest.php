@@ -26,8 +26,7 @@ class EuropeanaQueryTest extends PHPUnitTestCase
         $query->years(1950, 1959);
         $query->concepts([3337, 3225]);
         $this->assertSame(
-            'YEAR:[1950 TO 1959] AND (skos_concept:"http://data.europeana.eu/concept/3337" OR
-skos_concept:"http://data.europeana.eu/concept/3225")',
+            'YEAR:[1950 TO 1959] AND (skos_concept:"http://data.europeana.eu/concept/3337" OR skos_concept:"http://data.europeana.eu/concept/3225")',
             $this->valuesOf($query->params(10), 'query')[0]
         );
     }
