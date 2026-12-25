@@ -594,8 +594,15 @@ textarea { font: inherit; color: var(--text); background: var(--card); border: 1
 }
 
 .loading { min-height: 60vh; display: grid; place-content: center; justify-items: center; gap: 14px; color: var(--muted); text-align: center; }
-.hourglass { font-size: 50px; color: var(--accent); animation: flip 1.6s ease-in-out infinite; }
-@keyframes flip { 0%, 40% { transform: rotate(0); } 50%, 90% { transform: rotate(180deg); } 100% { transform: rotate(180deg); } }
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 920px) {
   main { padding: 20px 16px; }
