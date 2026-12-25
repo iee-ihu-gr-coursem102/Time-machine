@@ -111,3 +111,109 @@ CREATE TABLE IF NOT EXISTS photo_category (
     CONSTRAINT photo_category_photo_id_foreign 
         FOREIGN KEY (photo_id) REFERENCES photos (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+-- ---------------- Παιχνίδια (μάθημα 14) ----------------
+CREATE TABLE IF NOT EXISTS packs (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    user_id BIGINT UNSIGNED NOT NULL,
+    title VARCHAR(80) NOT NULL,
+    description VARCHAR(500) NOT NULL DEFAULT '',
+    is_public TINYINT(1) NOT NULL DEFAULT 0,
+    times_played INT UNSIGNED NOT NULL DEFAULT 0,
+    created_at TIMESTAMP NULL DEFAULT NULL,
+    updated_at TIMESTAMP NULL DEFAULT NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT packs_user_id_foreign 
+        FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS pack_photo (
+    pack_id BIGINT UNSIGNED NOT NULL,
+    photo_id BIGINT UNSIGNED NOT NULL,
+    position SMALLINT UNSIGNED NOT NULL, -- η σειρά της φωτογραφίας μέσα στο πακέτο
+    PRIMARY KEY (pack_id, photo_id),
+    CONSTRAINT pack_photo_pack_id_foreign 
+        FOREIGN KEY (pack_id) REFERENCES packs (id) ON DELETE CASCADE,
+    CONSTRAINT pack_photo_photo_id_foreign 
+        FOREIGN KEY (photo_id) REFERENCES photos (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS games (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    code CHAR(6) NOT NULL, -- ο κωδικός του lobby, π.χ. K7P2QX
+    host_id BIGINT UNSIGNED NOT NULL,
+    status VARCHAR(15) NOT NULL DEFAULT 'waiting', -- waiting, round_active, reveal, finished, abandoned
+    current_round TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    phase_ends_at TIMESTAMP NULL DEFAULT NULL, -- πότε λήγει η τωρινή φάση (null = δεν λήγει)
+    version INT UNSIGNED NOT NULL DEFAULT 1, -- αυξάνεται σε κάθε αλλαγή
+    created_at TIMESTAMP NULL DEFAULT NULL,
+    updated_at TIMESTAMP NULL DEFAULT NULL,
+    total_rounds TINYINT UNSIGNED NOT NULL DEFAULT 10,
+    round_seconds SMALLINT UNSIGNED NOT NULL DEFAULT 45,
+    reveal_seconds SMALLINT UNSIGNED NOT NULL DEFAULT 15,
+    max_players TINYINT UNSIGNED NOT NULL DEFAULT 8,
+    source VARCHAR(10) NOT NULL DEFAULT 'random', -- random, category ή pack
+    mode VARCHAR(10) NOT NULL DEFAULT 'multi', -- solo (μόνος) ή multi (εναντίον άλλων)
+    category_id BIGINT UNSIGNED NULL DEFAULT NULL,
+    pack_id BIGINT UNSIGNED NULL DEFAULT NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY games_code_unique (code),
+    KEY games_status_updated_at_index (status, updated_at),
+    CONSTRAINT games_category_id_foreign 
+        FOREIGN KEY (category_id) REFERENCES categories (id) ON DELETE SET NULL,
+    CONSTRAINT games_host_id_foreign 
+        FOREIGN KEY (host_id) REFERENCES users (id) ON DELETE CASCADE,
+    CONSTRAINT games_pack_id_foreign 
+        FOREIGN KEY (pack_id) REFERENCES packs (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS game_players (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    game_id BIGINT UNSIGNED NOT NULL,
+    user_id BIGINT UNSIGNED NOT NULL,
+    score INT UNSIGNED NOT NULL DEFAULT 0,
+    final_rank TINYINT UNSIGNED NULL DEFAULT NULL, -- 1ος, 2ος... (μόνο στο τέλος)
+    last_seen_at TIMESTAMP NULL DEFAULT NULL,
+    left_at TIMESTAMP NULL DEFAULT NULL, -- αν έφυγε, πότε
+    previous_best INT UNSIGNED NULL DEFAULT NULL, -- solo: το ρεκόρ του ΠΡΙΝ από αυτό το παιχνίδι
+    created_at TIMESTAMP NULL DEFAULT NULL,
+    updated_at TIMESTAMP NULL DEFAULT NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY game_players_game_id_user_id_unique (game_id, user_id),
+    CONSTRAINT game_players_game_id_foreign 
+        FOREIGN KEY (game_id) REFERENCES games (id) ON DELETE CASCADE,
+    CONSTRAINT game_players_user_id_foreign 
+        FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS rounds (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    game_id BIGINT UNSIGNED NOT NULL,
+    number TINYINT UNSIGNED NOT NULL, -- 1, 2, 3...
+    photo_id BIGINT UNSIGNED NOT NULL,
+    started_at TIMESTAMP NULL DEFAULT NULL,
+    revealed_at TIMESTAMP NULL DEFAULT NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY rounds_game_id_number_unique (game_id, number),
+    CONSTRAINT rounds_game_id_foreign 
+        FOREIGN KEY (game_id) REFERENCES games (id) ON DELETE CASCADE,
+    CONSTRAINT rounds_photo_id_foreign 
+        FOREIGN KEY (photo_id) REFERENCES photos (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- μία απάντηση ανά παίκτη και γύρο (το UNIQUE το εξασφαλίζει και η βάση)
+CREATE TABLE IF NOT EXISTS guesses (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    round_id BIGINT UNSIGNED NOT NULL,
+    user_id BIGINT UNSIGNED NOT NULL,
+    guessed_year SMALLINT UNSIGNED NULL DEFAULT NULL, -- null = δεν απάντησε στην ώρα του
+    diff SMALLINT UNSIGNED NULL DEFAULT NULL,
+    points SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+    created_at TIMESTAMP NULL DEFAULT NULL,
+    updated_at TIMESTAMP NULL DEFAULT NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY guesses_round_id_user_id_unique (round_id, user_id),
+    CONSTRAINT guesses_round_id_foreign 
+        FOREIGN KEY (round_id) REFERENCES rounds (id) ON DELETE CASCADE,
+    CONSTRAINT guesses_user_id_foreign 
+        FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
