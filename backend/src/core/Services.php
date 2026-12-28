@@ -26,6 +26,8 @@ class Services
     public readonly PlayerRepository $players;
     public readonly RoundRepository $rounds;
     public readonly GuessRepository $guesses;
+    public readonly HighScoreRepository $highScores;
+    public readonly DecadeStatsRepository $decadeStats;
     // ---------------- Europeana και εικόνες
     public readonly EuropeanaClient $europeana;
     public readonly ImageStore $images;
@@ -87,6 +89,8 @@ class Services
         $this->players = new PlayerRepository($this->db, $this->clock);
         $this->rounds = new RoundRepository($this->db, $this->clock);
         $this->guesses = new GuessRepository($this->db, $this->clock);
+        $this->highScores = new HighScoreRepository($this->db, $this->clock);
+        $this->decadeStats = new DecadeStatsRepository($this->db, $this->clock, $this->guesses);
         $this->auth = new Auth($this->session, $this->users);
     }
     private function buildEuropeana(string $storage): void

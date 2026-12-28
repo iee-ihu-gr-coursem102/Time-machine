@@ -217,3 +217,39 @@ CREATE TABLE IF NOT EXISTS guesses (
     CONSTRAINT guesses_user_id_foreign 
         FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------- Ρεκόρ και στατιστικά (μάθημα 16) ----------------
+-- το καλύτερο σκορ στο solo: ένα για κάθε παίκτη και αριθμό γύρων (10 ή 20)
+CREATE TABLE IF NOT EXISTS high_scores (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    user_id BIGINT UNSIGNED NOT NULL,
+    total_rounds TINYINT UNSIGNED NOT NULL,
+    best_score INT UNSIGNED NOT NULL,
+    game_id BIGINT UNSIGNED NULL DEFAULT NULL, -- σε ποιο παιχνίδι έγινε το ρεκόρ
+    created_at TIMESTAMP NULL DEFAULT NULL,
+    updated_at TIMESTAMP NULL DEFAULT NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY high_scores_user_id_total_rounds_unique (user_id, total_rounds),
+    CONSTRAINT high_scores_game_id_foreign
+        FOREIGN KEY (game_id) REFERENCES games (id) ON DELETE SET NULL,
+    CONSTRAINT high_scores_user_id_foreign
+        FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- αθροίσματα ανά παίκτη και δεκαετία, έτοιμα για τη σελίδα στατιστικών
+CREATE TABLE IF NOT EXISTS user_decade_stats (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    user_id BIGINT UNSIGNED NOT NULL,
+    decade SMALLINT UNSIGNED NOT NULL, -- π.χ. 1950
+    rounds_played INT UNSIGNED NOT NULL DEFAULT 0,
+    total_points INT UNSIGNED NOT NULL DEFAULT 0,
+    sum_diff INT UNSIGNED NOT NULL DEFAULT 0, -- πόσα χρόνια έπεσε έξω συνολικά
+    sum_signed_diff INT NOT NULL DEFAULT 0, -- με πρόσημο: θετικό = λέει πιο πρόσφατες χρονιές
+    exact_hits INT UNSIGNED NOT NULL DEFAULT 0, -- πόσες φορές βρήκε ακριβώς τη χρονιά
+    created_at TIMESTAMP NULL DEFAULT NULL,
+    updated_at TIMESTAMP NULL DEFAULT NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY user_decade_stats_user_id_decade_unique (user_id, decade),
+    CONSTRAINT user_decade_stats_user_id_foreign
+        FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
