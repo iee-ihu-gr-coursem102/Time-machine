@@ -35,6 +35,9 @@ class Services
     public readonly ConceptSync $conceptSync;
     // ---------------- το παιχνίδι
     public readonly RoundMaker $roundMaker;
+    public readonly GameEngine $engine;
+    public readonly Lobby $lobby;
+    public readonly GuessService $guessService;
     public readonly Seeder $seeder;
     /**
      * @param string $envFile το αρχείο .env
@@ -110,6 +113,15 @@ class Services
             PackPhotoSource::NAME => new PackPhotoSource($this->db, $this->photos),
         ];
         $this->roundMaker = new RoundMaker($this->rounds, $this->photos, $this->images, $sources);
+        $this->engine = new GameEngine(
+            $this->db, $this->clock, $this->games, $this->players, $this->rounds, $this->guesses,
+            $this->photos, $this->roundMaker, $this->decadeStats, $this->highScores
+        );
+        $this->lobby = new Lobby($this->db, $this->games, $this->players, $this->engine);
+        $this->guessService = new GuessService(
+            $this->db, $this->games, $this->rounds, $this->guesses, $this->photos, $this->engine,
+            new ExponentialScoring()
+        );
     }
     /**
      * Ένα νέο όριο προσπαθειών (για τους controllers που το χρειάζονται).
