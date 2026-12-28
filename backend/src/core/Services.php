@@ -31,6 +31,8 @@ class Services
     public readonly ImageStore $images;
     public readonly PhotoHarvester $harvester;
     public readonly ConceptSync $conceptSync;
+    // ---------------- το παιχνίδι
+    public readonly RoundMaker $roundMaker;
     public readonly Seeder $seeder;
     /**
      * @param string $envFile το αρχείο .env
@@ -49,6 +51,7 @@ class Services
         $this->session = new Session();
         $this->buildRepositories();
         $this->buildEuropeana($this->config->get('STORAGE_PATH', $backend . '/storage'));
+        $this->buildGame();
         $this->seeder = new Seeder(
             $this->db,
             $this->config,
@@ -93,6 +96,16 @@ class Services
         $this->harvester = new PhotoHarvester($this->europeana, $this->photos, $this->providers, new
             RelevanceScorer());
         $this->conceptSync = new ConceptSync($this->europeana, $this->categories);
+    }
+    private function buildGame(): void
+    {
+        // οι πηγές φωτογραφιών, με το όνομα που στέλνει η φόρμα «Νέο παιχνίδι» (Strategy)
+        $sources = [
+            RandomPhotoSource::NAME => new RandomPhotoSource($this->db),
+            CategoryPhotoSource::NAME => new CategoryPhotoSource($this->db),
+            PackPhotoSource::NAME => new PackPhotoSource($this->db, $this->photos),
+        ];
+        $this->roundMaker = new RoundMaker($this->rounds, $this->photos, $this->images, $sources);
     }
     /**
      * Ένα νέο όριο προσπαθειών (για τους controllers που το χρειάζονται).

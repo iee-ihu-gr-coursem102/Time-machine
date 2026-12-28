@@ -21,6 +21,7 @@ ini_set('display_errors', '0');
 const CLASS_FOLDERS = [
     'core',
     'europeana',
+    'game',
     'models',
     'repositories',
     'setup',

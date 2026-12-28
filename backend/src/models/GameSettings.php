@@ -18,9 +18,9 @@ class GameSettings
         $this->mode = $request->input('mode') === Game::SOLO ? Game::SOLO : Game::MULTI;
         $this->source = $request->input('source');
         // η κατηγορία μετράει μόνο αν ο χρήστης διάλεξε «κατηγορία» (το ίδιο και το πακέτο)
-        $isCategory = $this->source === 'category';
+        $isCategory = $this->source === CategoryPhotoSource::NAME;
         $this->categoryId = $isCategory ? (int) $request->input('category_id') : null;
-        $isPack = $this->source === 'pack';
+        $isPack = $this->source === PackPhotoSource::NAME;
         $this->packId = $isPack ? (int) $request->input('pack_id') : null;
         $this->totalRounds = (int) $request->input('total_rounds', 10);
         $this->roundSeconds = (int) $request->input('round_seconds', 45);
