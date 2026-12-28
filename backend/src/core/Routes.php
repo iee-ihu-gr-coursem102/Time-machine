@@ -24,12 +24,24 @@ class Routes
         $router->add('GET', '/api/auth/me', [$auth, 'me']);
         $router->add('POST', '/api/auth/logout', [$auth, 'logout']);
 
-        // ---------------- Παιχνίδι ----------------
-        $games = $services->gameController();
-        $router->add('GET', '/api/games/{code}/check', [$games, 'checkCode']);
-
         // ---------------- Κατηγορίες ----------------
-        $categories = $services->categoryController();
-        $router->add('GET', '/api/categories', [$categories, 'list']);
+        $category = $services->categoryController();
+        $router->add('GET', '/api/categories', [$category, 'list']);
+
+        // ---------------- Εικόνες ----------------
+        $image = $services->imageController();
+        $router->add('GET', '/api/photos/{photo}/image', [$image, 'photo']);
+        $router->add('GET', '/api/games/{code}/rounds/{number}/image', [$image, 'round']);
+
+        // ---------------- Παιχνίδι ----------------
+        $game = $services->gameController();
+        $router->add('GET', '/api/games/{code}/check', [$game, 'checkCode']);
+        $router->add('POST', '/api/games', [$game, 'create']);
+        $router->add('POST', '/api/games/{code}/join', [$game, 'join']);
+        $router->add('GET', '/api/games/{code}/state', [$game, 'state']);
+        $router->add('POST', '/api/games/{code}/start', [$game, 'start']);
+        $router->add('POST', '/api/games/{code}/next', [$game, 'next']);
+        $router->add('POST', '/api/games/{code}/guesses', [$game, 'guess']);
+        $router->add('POST', '/api/games/{code}/leave', [$game, 'leave']);
     }
 }

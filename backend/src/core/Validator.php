@@ -4,7 +4,6 @@
  * Validator.php
  *
  * Έλεγχος των δεδομένων που στέλνει ο χρήστης από μια φόρμα.
- * (Στα μαθήματα του παιχνιδιού θα προστεθούν κι άλλοι έλεγχοι: integer, inList, exists.)
  * Δεν εμπιστευόμαστε ποτέ ό,τι έρχεται από τον browser: ελέγχουμε τα πάντα στον server.
  *
  * Τρόπος χρήσης:
@@ -24,7 +23,7 @@ class Validator
     private array $data;
     // τα λάθη που βρήκαμε, π.χ. ['email' => ['Το email δεν είναι έγκυρο email.']]
     private array $errors = [];
-    // η βάση, για τον έλεγχο unique
+    // η βάση, για τους ελέγχους unique και exists
     private Database $db;
 
     public function __construct(array $data, Database $db)
@@ -71,6 +70,48 @@ class Validator
     }
 
     /**
+     * Το πεδίο πρέπει να είναι ακέραιος από $min έως $max.
+     * Δεχόμαστε και αριθμό (15) και κείμενο με ψηφία ("15").
+     */
+    public function integer(string $field, string $label, int $min, int $max): void
+    {
+        if ($this->isEmpty($field)) {
+            return;
+        }
+        $value = $this->data[$field];
+        $isInteger = is_int($value) || (is_string($value) && preg_match('/^-?\d+$/', $value) === 1);
+        if (!$isInteger || (int) $value < $min || (int) $value > $max) {
+            $this->addError($field, "Το πεδίο $label πρέπει να είναι ακέραιος από $min έως $max.");
+        }
+    }
+
+    /**
+     * Το πεδίο πρέπει να είναι μία από τις τιμές της λίστας (π.χ. 'solo' ή 'multi').
+     */
+    public function inList(string $field, string $label, array $allowed): void
+    {
+        if (!$this->isEmpty($field) && !in_array($this->data[$field], $allowed, true)) {
+            $this->addError($field, "Η επιλογή στο πεδίο $label δεν είναι έγκυρη.");
+        }
+    }
+
+    /**
+     * Το πεδίο πρέπει να είναι ένας από τους αριθμούς της λίστας (π.χ. γύροι: 10 ή 20).
+     * Δεχόμαστε και αριθμό (10) και κείμενο ("10"), γι' αυτό τα συγκρίνουμε σαν κείμενα.
+     */
+    public function numberInList(string $field, string $label, array $allowed): void
+    {
+        if ($this->isEmpty($field)) {
+            return;
+        }
+        $value = $this->data[$field];
+        $texts = array_map('strval', $allowed);
+        if (!is_scalar($value) || !in_array((string) $value, $texts, true)) {
+            $this->addError($field, "Το πεδίο $label μπορεί να είναι μόνο " . implode(' ή ', $allowed) . '.');
+        }
+    }
+
+    /**
      * Το πεδίο πρέπει να ταιριάζει με μια κανονική έκφραση (regex), π.χ. ένα χρώμα #a1b2c3.
      */
     public function pattern(string $field, string $label, string $regex): void
@@ -103,6 +144,20 @@ class Validator
         $found = $this->db->value("SELECT COUNT(*) FROM $table WHERE $column = ?", [$this->data[$field]]);
         if ($found > 0) {
             $this->addError($field, "Αυτό το $label χρησιμοποιείται ήδη.");
+        }
+    }
+
+    /**
+     * Πρέπει να υπάρχει γραμμή με αυτό το id στον πίνακα (π.χ. κατηγορία που υπάρχει).
+     */
+    public function exists(string $field, string $label, string $table): void
+    {
+        if ($this->isEmpty($field)) {
+            return;
+        }
+        $found = $this->db->value("SELECT COUNT(*) FROM $table WHERE id = ?", [$this->data[$field]]);
+        if ($found == 0) {
+            $this->addError($field, "Η επιλογή στο πεδίο $label δεν υπάρχει.");
         }
     }
 

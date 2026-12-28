@@ -19,6 +19,7 @@ abstract class TestCase extends PHPUnitTestCase
 {
     // όλοι οι πίνακες που αδειάζουμε πριν από κάθε test
     public const TABLES = [
+        'favorites',
         'high_scores',
         'user_decade_stats',
         'guesses',

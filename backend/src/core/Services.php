@@ -28,6 +28,7 @@ class Services
     public readonly GuessRepository $guesses;
     public readonly HighScoreRepository $highScores;
     public readonly DecadeStatsRepository $decadeStats;
+    public readonly FavoriteRepository $favorites;
     // ---------------- Europeana και εικόνες
     public readonly EuropeanaClient $europeana;
     public readonly ImageStore $images;
@@ -38,6 +39,7 @@ class Services
     public readonly GameEngine $engine;
     public readonly Lobby $lobby;
     public readonly GuessService $guessService;
+    public readonly GameView $gameView;
     public readonly Seeder $seeder;
     /**
      * @param string $envFile το αρχείο .env
@@ -94,6 +96,7 @@ class Services
         $this->guesses = new GuessRepository($this->db, $this->clock);
         $this->highScores = new HighScoreRepository($this->db, $this->clock);
         $this->decadeStats = new DecadeStatsRepository($this->db, $this->clock, $this->guesses);
+        $this->favorites = new FavoriteRepository($this->db, $this->clock);
         $this->auth = new Auth($this->session, $this->users);
     }
     private function buildEuropeana(string $storage): void
@@ -122,6 +125,10 @@ class Services
             $this->db, $this->games, $this->rounds, $this->guesses, $this->photos, $this->engine,
             new ExponentialScoring()
         );
+        $this->gameView = new GameView(
+            $this->clock, $this->players, $this->rounds, $this->guesses, $this->photos,
+            $this->favorites, $this->highScores
+        );
     }
     /**
      * Ένα νέο όριο προσπαθειών (για τους controllers που το χρειάζονται).
@@ -143,8 +150,15 @@ class Services
     {
         return new CategoryController($this->auth, $this->categories, $this->photos);
     }
+    public function imageController(): ImageController
+    {
+        return new ImageController($this->auth, $this->games, $this->players, $this->photos, $this->images);
+    }
     public function gameController(): GameController
     {
-        return new GameController($this->auth);
+        return new GameController(
+            $this->auth, $this->db, $this->games, $this->players, $this->lobby, $this->engine,
+            $this->guessService, $this->gameView
+        );
     }
 }

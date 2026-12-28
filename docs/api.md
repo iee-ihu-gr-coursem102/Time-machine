@@ -1,25 +1,36 @@
 # API της Χρονομηχανής
 
-Όλες οι απαντήσεις είναι JSON. Τα σφάλματα έχουν τη μορφή `{"message": "..."}` (και `"errors"` ανά πεδίο στο 422).
+Όλες οι απαντήσεις είναι JSON (εκτός από τις εικόνες). Τα σφάλματα έχουν τη μορφή
+`{"message": "..."}` (και `"errors"` ανά πεδίο στο 422).
 
-| Μέθοδος | Διεύθυνση | Στέλνει | Απάντηση | Κατάσταση |
-| ------- | --------- | ------- | -------- | --------- |
-| GET | /api/csrf-cookie | | `{"ok": true}` + cookie `XSRF-TOKEN` | έτοιμο |
-| GET | /api/ping | | `{"ok": true}` | έτοιμο |
-| POST | /api/auth/register | `name, email, password, password_confirmation, color` (προαιρετικό) | 201 `{"user": {...}}` ή 422 με `errors` | έτοιμο |
-| POST | /api/auth/login | `email, password` | `{"user": {...}}` ή 422 / 429 | έτοιμο |
-| GET | /api/auth/me | | `{"user": {...}}` ή `{"user": null}` | έτοιμο |
-| POST | /api/auth/logout | | `{"ok": true}` ή 401 | έτοιμο |
-| GET | /api/categories | | `{"categories": [{"id", "slug", "name", "parentId"}]}` ή 401 | έτοιμο |
-| GET | /api/games/{code}/check | | `{"code": "ABC123", "valid": true}` ή 422 | έτοιμο |
+| Μέθοδος | Διεύθυνση | Στέλνει | Απάντηση |
+| ------- | --------- | ------- | -------- |
+| GET | /api/ping | | `{"ok": true}` |
+| GET | /api/csrf-cookie | | `{"ok": true}` + cookie `XSRF-TOKEN` |
+| POST | /api/auth/register | `name, email, password, password_confirmation, color` | 201 `{"user"}` |
+| POST | /api/auth/login | `email, password` | `{"user"}` ή 422 / 429 |
+| GET | /api/auth/me | | `{"user"}` ή `{"user": null}` |
+| POST | /api/auth/logout | | `{"ok": true}` |
+| GET | /api/categories | | `{"categories": [...], "totalPhotos"}` |
+| GET | /api/photos/{photo}/image | | η εικόνα (μόνο αν την έχεις παίξει) |
+| GET | /api/games/{code}/rounds/{number}/image | | η εικόνα του γύρου |
+| GET | /api/games/{code}/check | | `{"code", "valid"}` ή 422 |
+| POST | /api/games | `mode, source, total_rounds, category_id, pack_id` | 201 `{"code"}` |
+| POST | /api/games/{code}/join | | `{"code"}` |
+| GET | /api/games/{code}/state | | η κατάσταση (poll κάθε 1 δευτ.) |
+| POST | /api/games/{code}/start | | η κατάσταση (μόνο ο host) |
+| POST | /api/games/{code}/next | | η κατάσταση (μόνο ο host) |
+| POST | /api/games/{code}/guesses | `year` | η κατάσταση |
+| POST | /api/games/{code}/leave | | `{"ok": true}` |
 
 Ο χρήστης (`user`) είναι πάντα: `{"id", "name", "email", "color", "role"}`. Ποτέ ο κωδικός.
+Εκτός από τα `/api/ping`, `/api/csrf-cookie`, `/api/auth/*`, όλα θέλουν σύνδεση (αλλιώς 401).
 
-**CSRF:** κάθε POST, PUT, DELETE πρέπει να στέλνει το header `X-XSRF-TOKEN` με την τιμή
-του cookie `XSRF-TOKEN` (το παίρνει με ένα `GET /api/csrf-cookie`). Αλλιώς: 419.
+**CSRF:** κάθε POST, PUT, DELETE στέλνει το header `X-XSRF-TOKEN` με την τιμή του cookie
+`XSRF-TOKEN` (από ένα `GET /api/csrf-cookie`). Αλλιώς: 419.
 
 Κωδικοί σφάλματος: 401 όχι συνδεδεμένος, 403 χωρίς δικαίωμα, 404 δεν βρέθηκε,
-409 δεν γίνεται τώρα, 419 CSRF, 422 λάθη φόρμας (με `errors` ανά πεδίο), 429 πολλές προσπάθειες.
+409 δεν γίνεται τώρα, 419 CSRF, 422 λάθη φόρμας (με `errors`), 429 πολλές προσπάθειες.
 
 Κάθε νέο endpoint ή αλλαγή σε πεδίο γράφεται ΠΡΩΤΑ εδώ και συμφωνείται
 ανάμεσα σε backend και frontend.

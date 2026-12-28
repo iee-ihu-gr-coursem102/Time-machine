@@ -253,3 +253,19 @@ CREATE TABLE IF NOT EXISTS user_decade_stats (
     CONSTRAINT user_decade_stats_user_id_foreign
         FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------- Αγαπημένα (μάθημα 18) ----------------
+-- οι φωτογραφίες που κράτησε κάθε παίκτης (το UNIQUE δεν αφήνει να μπει δύο φορές η ίδια)
+CREATE TABLE IF NOT EXISTS favorites (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    user_id BIGINT UNSIGNED NOT NULL,
+    photo_id BIGINT UNSIGNED NOT NULL,
+    created_at TIMESTAMP NULL DEFAULT NULL,
+    updated_at TIMESTAMP NULL DEFAULT NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY favorites_user_id_photo_id_unique (user_id, photo_id),
+    CONSTRAINT favorites_photo_id_foreign
+        FOREIGN KEY (photo_id) REFERENCES photos (id) ON DELETE CASCADE,
+    CONSTRAINT favorites_user_id_foreign
+        FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
