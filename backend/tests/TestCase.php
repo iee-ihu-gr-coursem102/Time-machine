@@ -97,6 +97,16 @@ abstract class TestCase extends PHPUnitTestCase
     }
 
     /**
+     * Ένας νέος χρήστης με ρόλο διαχειριστή.
+     */
+    protected function makeAdmin(string $name = 'Διαχειριστής'): User
+    {
+        $admin = $this->makeUser($name);
+        $this->db->run('UPDATE users SET role = ? WHERE id = ?', [User::ADMIN, $admin->id()]);
+        return $this->services->users->findById($admin->id());
+    }
+
+    /**
      * Τα επόμενα αιτήματα γίνονται σαν να είναι συνδεδεμένος ο $user.
      */
     protected function actingAs(User $user): self

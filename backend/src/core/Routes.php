@@ -56,5 +56,14 @@ class Routes
         $profile = $services->profileController();
         $router->add('PUT', '/api/me/profile', [$profile, 'update']);
         $router->add('PUT', '/api/me/password', [$profile, 'changePassword']);
+
+        // ---------------- Πακέτα ----------------
+        // Το /api/packs/mine ΠΡΙΝ από το /api/packs/{pack}, αλλιώς το «mine» θα ήταν id πακέτου
+        $pack = $services->packController();
+        $router->add('GET', '/api/packs/mine', [$pack, 'mine']);
+        $router->add('POST', '/api/packs', [$pack, 'create']);
+        $router->add('GET', '/api/packs/{pack}', [$pack, 'show']);
+        $router->add('PUT', '/api/packs/{pack}', [$pack, 'update']);
+        $router->add('DELETE', '/api/packs/{pack}', [$pack, 'delete']);
     }
 }
