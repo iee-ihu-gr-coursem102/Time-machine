@@ -1,4 +1,5 @@
 <?php
+
 /*
 * RoundRepository.php (Υποσύστημα Δ: gameplay)
 *
@@ -38,10 +39,7 @@ class RoundRepository
     }
     public function markStarted(Game $game, int $number): void
     {
-        $this->db->run(
-            'UPDATE rounds SET started_at = ? WHERE game_id = ? AND number = ?',
-            [$this->clock->dateTime(), $game->id(), $number]
-        );
+        $this->db->run('UPDATE rounds SET started_at = ? WHERE game_id = ? AND number = ?', [$this->clock->dateTime(), $game->id(), $number]);
     }
     public function markRevealed(Round $round): void
     {
@@ -53,11 +51,8 @@ class RoundRepository
      */
     public function allWithPhotos(Game $game): array
     {
-        return $this->db->all(
-            'SELECT r.*, p.year, p.title FROM rounds r
+        return $this->db->all('SELECT r.*, p.year, p.title FROM rounds r
 JOIN photos p ON p.id = r.photo_id
-WHERE r.game_id = ? ORDER BY r.number',
-            [$game->id()]
-        );
+WHERE r.game_id = ? ORDER BY r.number', [$game->id()]);
     }
 }

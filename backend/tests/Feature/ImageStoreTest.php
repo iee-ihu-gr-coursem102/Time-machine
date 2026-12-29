@@ -1,4 +1,5 @@
 <?php
+
 /*
 * ImageStoreTest.php
 *
@@ -12,10 +13,10 @@ class ImageStoreTest extends TestCase
         $photo = $this->makePhoto(1955);
         $this->assertTrue($this->services->images->ensure($photo));
         $saved = $this->services->photos->find($photo->id());
-        // η διαδρομή γράφτηκε στη βάση και το αρχείο υπάρχει
+// η διαδρομή γράφτηκε στη βάση και το αρχείο υπάρχει
         $this->assertNotNull($saved->imagePath());
         $this->assertCount(1, $this->http->urls);
-        // δεύτερη φορά: δεν ξανακατεβαίνει, υπάρχει ήδη στον δίσκο
+// δεύτερη φορά: δεν ξανακατεβαίνει, υπάρχει ήδη στον δίσκο
         $this->assertTrue($this->services->images->ensure($saved));
         $this->assertCount(1, $this->http->urls);
     }

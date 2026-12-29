@@ -1,4 +1,5 @@
 <?php
+
 /*
 * scripts/warm_photos.php
 *

@@ -1,4 +1,5 @@
 <?php
+
 /*
 * RelevanceScorer.php (Υποσύστημα Β)
 *
@@ -16,7 +17,7 @@ class RelevanceScorer
     public function score(EuropeanaItem $item, Category $category, string $trust): int
     {
         $points = 0;
-        // array_intersect: ποια στοιχεία υπάρχουν ΚΑΙ στις δύο λίστες
+    // array_intersect: ποια στοιχεία υπάρχουν ΚΑΙ στις δύο λίστες
         if (count(array_intersect($item->conceptIds(), $category->conceptIds())) > 0) {
             $points = $points + self::CONCEPT_POINTS;
         }

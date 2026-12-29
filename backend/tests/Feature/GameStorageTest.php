@@ -1,4 +1,5 @@
 <?php
+
 /*
 * GameStorageTest.php
 *

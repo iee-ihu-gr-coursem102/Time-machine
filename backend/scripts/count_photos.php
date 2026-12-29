@@ -1,4 +1,5 @@
 <?php
+
 /*
 * scripts/count_photos.php
 *

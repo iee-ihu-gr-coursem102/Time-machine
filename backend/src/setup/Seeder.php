@@ -1,4 +1,5 @@
 <?php
+
 /*
 * Seeder.php
 *
@@ -19,16 +20,10 @@ class Seeder
     private UserRepository $users;
     private CategoryRepository $categories;
     private ProviderRepository $providers;
-    // ο φάκελος backend/database (εκεί είναι το schema.sql και το data/categories.json)
+// ο φάκελος backend/database (εκεί είναι το schema.sql και το data/categories.json)
     private string $folder;
-    public function __construct(
-        Database $db,
-        Config $config,
-        UserRepository $users,
-        CategoryRepository $categories,
-        ProviderRepository $providers,
-        string $folder
-    ) {
+    public function __construct(Database $db, Config $config, UserRepository $users, CategoryRepository $categories, ProviderRepository $providers, string $folder)
+    {
         $this->db = $db;
         $this->config = $config;
         $this->users = $users;
@@ -42,7 +37,7 @@ class Seeder
     public function createTables(): void
     {
         $sql = file_get_contents($this->folder . '/schema.sql');
-        // βγάζουμε τα σχόλια (από -- μέχρι το τέλος της γραμμής) και χωρίζουμε τις εντολές στο ;
+// βγάζουμε τα σχόλια (από -- μέχρι το τέλος της γραμμής) και χωρίζουμε τις εντολές στο ;
         $sql = preg_replace('/--.*$/m', '', $sql);
         foreach (explode(';', $sql) as $statement) {
             if (trim($statement) !== '') {

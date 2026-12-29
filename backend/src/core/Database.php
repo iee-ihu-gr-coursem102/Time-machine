@@ -1,4 +1,5 @@
 <?php
+
 /*
 * Database.php
 *
@@ -13,7 +14,7 @@
 class Database
 {
     private Config $config;
-    // Η σύνδεση. Ανοίγει μόνο την πρώτη φορά που χρειάζεται (βλ. pdo()).
+// Η σύνδεση. Ανοίγει μόνο την πρώτη φορά που χρειάζεται (βλ. pdo()).
     private ?PDO $pdo = null;
     public function __construct(Config $config)
     {
@@ -91,8 +92,10 @@ class Database
      */
     public function run(string $sql, array $params = []): PDOStatement
     {
-        $statement = $this->pdo()->prepare($sql); // 1. το SQL με τα ? πάει μόνο του
-        $statement->execute($params); // 2. οι τιμές πάνε χωριστά
+        $statement = $this->pdo()->prepare($sql);
+// 1. το SQL με τα ? πάει μόνο του
+        $statement->execute($params);
+// 2. οι τιμές πάνε χωριστά
         return $statement;
     }
     /**
@@ -101,14 +104,12 @@ class Database
     private function pdo(): PDO
     {
         if ($this->pdo === null) {
-            $this->pdo = new PDO($this->dsn(), $this->config->get('DB_USERNAME'), $this->config->get(
-                'DB_PASSWORD'
-            ), [
+            $this->pdo = new PDO($this->dsn(), $this->config->get('DB_USERNAME'), $this->config->get('DB_PASSWORD'), [
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, // λάθος στο SQL → εξαίρεση (την πιάνει η App)
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, // γραμμές ως ['στήλη' => τιμή]
                 PDO::ATTR_EMULATE_PREPARES => false, // αληθινά prepared statements στη MySQL
             ]);
-            // Και η βάση σε UTC, όπως η PHP (start.php)
+// Και η βάση σε UTC, όπως η PHP (start.php)
             $this->pdo->exec("SET time_zone = '+00:00'");
         }
         return $this->pdo;

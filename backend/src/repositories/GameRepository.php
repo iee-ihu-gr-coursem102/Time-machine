@@ -1,4 +1,5 @@
 <?php
+
 /*
 * GameRepository.php (Υποσυστήματα Γ και Δ)
 *
@@ -55,12 +56,9 @@ class GameRepository
         $values = array_merge([$code, $host->id(), Game::WAITING], $settings->values());
         $values[] = $this->clock->dateTime();
         $values[] = $this->clock->dateTime();
-        return $this->db->insert(
-            'INSERT INTO games (code, host_id, status, mode, total_rounds, round_seconds, max_players,
+        return $this->db->insert('INSERT INTO games (code, host_id, status, mode, total_rounds, round_seconds, max_players,
 source, category_id, pack_id, created_at, updated_at)
-VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-            $values
-        );
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', $values);
     }
     /**
      * Ανοίγει τον γύρο $number: φάση round_active, με το χρονόμετρο να λήγει σε $roundSeconds.
@@ -68,12 +66,9 @@ VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
     public function openRound(Game $game, int $number): void
     {
         $endsAt = $this->clock->dateTime($this->clock->now() + $game->roundSeconds());
-        $this->db->run(
-            'UPDATE games SET status = ?, current_round = ?, phase_ends_at = ?, version = version + 1,
+        $this->db->run('UPDATE games SET status = ?, current_round = ?, phase_ends_at = ?, version = version + 1,
 updated_at = ?
-WHERE id = ?',
-            [Game::ROUND_ACTIVE, $number, $endsAt, $this->clock->dateTime(), $game->id()]
-        );
+WHERE id = ?', [Game::ROUND_ACTIVE, $number, $endsAt, $this->clock->dateTime(), $game->id()]);
     }
     /**
      * Αλλάζει τη φάση του παιχνιδιού και πότε λήγει (σε δευτερόλεπτα από τώρα, null = δεν λήγει).
@@ -82,11 +77,8 @@ WHERE id = ?',
     {
         $endsAt = $secondsFromNow === null ? null : $this->clock->dateTime($this->clock->now() +
             $secondsFromNow);
-        $this->db->run(
-            'UPDATE games SET status = ?, phase_ends_at = ?, version = version + 1, updated_at = ? WHERE id =
-?',
-            [$status, $endsAt, $this->clock->dateTime(), $game->id()]
-        );
+        $this->db->run('UPDATE games SET status = ?, phase_ends_at = ?, version = version + 1, updated_at = ? WHERE id =
+?', [$status, $endsAt, $this->clock->dateTime(), $game->id()]);
     }
     /**
      * Μπορεί να βρέθηκαν λιγότερες φωτογραφίες από όσους γύρους ζήτησε ο host.

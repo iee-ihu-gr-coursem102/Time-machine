@@ -1,4 +1,5 @@
 <?php
+
 /*
 * FakeHttpClient.php
 *
@@ -13,11 +14,11 @@
 class FakeHttpClient implements HttpClient
 {
     private string $image;
-    // τι απαντά η «Europeana» στην αναζήτηση (το αλλάζουν τα tests)
+// τι απαντά η «Europeana» στην αναζήτηση (το αλλάζουν τα tests)
     public array $searchJson = ['totalResults' => 0, 'items' => []];
-    // τι απαντά για μια ετικέτα (concept)
+// τι απαντά για μια ετικέτα (concept)
     public array $conceptJson = ['prefLabel' => ['en' => 'Port', 'el' => 'Λιμάνι']];
-    // όλες οι διευθύνσεις που ζητήθηκαν, με τη σειρά
+// όλες οι διευθύνσεις που ζητήθηκαν, με τη σειρά
     public array $urls = [];
     public function __construct()
     {

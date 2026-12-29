@@ -1,4 +1,5 @@
 <?php
+
 /*
 * Game.php (Υποσυστήματα Γ και Δ)
 *
@@ -24,10 +25,10 @@ class Game
     public const REVEAL = 'reveal';
     public const FINISHED = 'finished';
     public const ABANDONED = 'abandoned';
-    // τρόπος παιχνιδιού: μόνος (solo) ή εναντίον άλλων (multi)
+// τρόπος παιχνιδιού: μόνος (solo) ή εναντίον άλλων (multi)
     public const SOLO = 'solo';
     public const MULTI = 'multi';
-    // οι γύροι που μπορεί να διαλέξει ο παίκτης: κανονικό (10) ή extended (20)
+// οι γύροι που μπορεί να διαλέξει ο παίκτης: κανονικό (10) ή extended (20)
     public const ROUND_CHOICES = [10, 20];
     private int $id;
     private string $code;
@@ -44,7 +45,7 @@ class Game
     private int $maxPlayers;
     private int $version;
     private ?string $phaseEndsAt;
-    /**
+/**
      * @param array $row μια γραμμή του πίνακα games
      */
     public function __construct(array $row)
@@ -208,7 +209,7 @@ class Game
     {
         $this->mode = $row['mode'];
         $this->source = $row['source'];
-        // το (int) θα έκανε το null 0, γι' αυτό ελέγχουμε πρώτα αν είναι null
+// το (int) θα έκανε το null 0, γι' αυτό ελέγχουμε πρώτα αν είναι null
         $this->categoryId = $row['category_id'] === null ? null : (int) $row['category_id'];
         $this->packId = $row['pack_id'] === null ? null : (int) $row['pack_id'];
         $this->totalRounds = (int) $row['total_rounds'];

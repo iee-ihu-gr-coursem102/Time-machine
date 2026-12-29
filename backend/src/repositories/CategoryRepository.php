@@ -1,4 +1,5 @@
 <?php
+
 /*
 * CategoryRepository.php (Υποσύστημα Β)
 *
@@ -18,14 +19,12 @@ class CategoryRepository
      */
     public function allWithPhotoCounts(): array
     {
-        $rows = $this->db->all(
-            "SELECT c.*,
+        $rows = $this->db->all("SELECT c.*,
 (SELECT COUNT(*) FROM photo_category pc
 JOIN photos p ON p.id = pc.photo_id
 WHERE pc.category_id = c.id AND p.status = 'active') AS photo_count
 FROM categories c
-ORDER BY c.name"
-        );
+ORDER BY c.name");
         return $this->toCategories($rows);
     }
     /**
@@ -54,21 +53,18 @@ id';
     {
         $parentId = $item['parent'] === null ? null : $this->idOfSlug($item['parent']);
         $keywords = json_encode($item['keywords'], JSON_UNESCAPED_UNICODE);
-        $this->db->run(
-            'INSERT INTO categories (parent_id, slug, name, keywords, min_score, require_photo)
+        $this->db->run('INSERT INTO categories (parent_id, slug, name, keywords, min_score, require_photo)
 VALUES (?, ?, ?, ?, ?, ?)
 ON DUPLICATE KEY UPDATE parent_id = VALUES(parent_id), name = VALUES(name),
 keywords = VALUES(keywords), min_score = VALUES(min_score),
-require_photo = VALUES(require_photo)',
-            [
+require_photo = VALUES(require_photo)', [
                 $parentId,
                 $item['slug'],
                 $item['name'],
                 $keywords,
                 $item['min_score'],
                 (int) $item['require_photo'],
-            ]
-        );
+            ]);
         $this->saveConcepts($this->idOfSlug($item['slug']), $item['concepts']);
     }
     private function idOfSlug(string $slug): int
@@ -77,20 +73,14 @@ require_photo = VALUES(require_photo)',
     }
     private function conceptIdsOf(Category $category): array
     {
-        return $this->db->column(
-            'SELECT concept_id FROM category_concepts WHERE category_id = ?',
-            [$category->id()]
-        );
+        return $this->db->column('SELECT concept_id FROM category_concepts WHERE category_id = ?', [$category->id()]);
     }
     private function saveConcepts(int $categoryId, array $concepts): void
     {
         foreach ($concepts as $concept) {
-            $this->db->run(
-                'INSERT INTO category_concepts (category_id, concept_id, label_en, label_el)
+            $this->db->run('INSERT INTO category_concepts (category_id, concept_id, label_en, label_el)
 VALUES (?, ?, ?, ?)
-ON DUPLICATE KEY UPDATE label_en = VALUES(label_en), label_el = VALUES(label_el)',
-                [$categoryId, $concept['id'], $concept['label_en'], $concept['label_el']]
-            );
+ON DUPLICATE KEY UPDATE label_en = VALUES(label_en), label_el = VALUES(label_el)', [$categoryId, $concept['id'], $concept['label_en'], $concept['label_el']]);
         }
     }
     private function toCategories(array $rows): array
@@ -107,19 +97,14 @@ ON DUPLICATE KEY UPDATE label_en = VALUES(label_en), label_el = VALUES(label_el)
      */
     public function allConcepts(): array
     {
-        return $this->db->all(
-            'SELECT concept_id, MAX(label_en) AS label_en, MAX(label_el) AS label_el
-FROM category_concepts GROUP BY concept_id ORDER BY concept_id'
-        );
+        return $this->db->all('SELECT concept_id, MAX(label_en) AS label_en, MAX(label_el) AS label_el
+FROM category_concepts GROUP BY concept_id ORDER BY concept_id');
     }
     /**
      * Γράφει τα ονόματα μιας ετικέτας σε όλες τις κατηγορίες που την έχουν.
      */
     public function saveConceptLabels(int $conceptId, string $labelEn, string $labelEl): void
     {
-        $this->db->run(
-            'UPDATE category_concepts SET label_en = ?, label_el = ? WHERE concept_id = ?',
-            [$labelEn, $labelEl, $conceptId]
-        );
+        $this->db->run('UPDATE category_concepts SET label_en = ?, label_el = ? WHERE concept_id = ?', [$labelEn, $labelEl, $conceptId]);
     }
 }

@@ -1,4 +1,5 @@
 <?php
+
 /*
 * EuropeanaQuery.php (Υποσύστημα Β: Europeana)
 *
@@ -17,9 +18,9 @@ class EuropeanaQuery
     // τρόποι που γράφουν τα μουσεία ότι κάτι είναι φωτογραφία
     private const PHOTO_QUERY = '(what:photograph OR what:photo OR proxy_dc_type:photograph)';
     private array $parts = [];
-    // θέλουμε πάντα μόνο εικόνες (όχι βίντεο, κείμενα, ήχο)
+// θέλουμε πάντα μόνο εικόνες (όχι βίντεο, κείμενα, ήχο)
     private array $filters = ['TYPE:IMAGE'];
-    /**
+/**
      * Μόνο φωτογραφίες (όχι πίνακες ζωγραφικής, χάρτες κλπ).
      */
     public function onlyPhotos(): void

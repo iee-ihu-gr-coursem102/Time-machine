@@ -1,4 +1,5 @@
 <?php
+
 /*
 * CategoryController.php (Υποσύστημα Β)
 *

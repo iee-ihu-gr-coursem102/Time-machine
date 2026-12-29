@@ -1,4 +1,5 @@
 <?php
+
 /*
 * Logger.php
 *
@@ -18,11 +19,9 @@ class Logger
      */
     public function error(Throwable $error): void
     {
-        $this->write(
-            '[' . gmdate('Y-m-d H:i:s') . '] ' . get_class($error) . ': ' . $error->getMessage()
+        $this->write('[' . gmdate('Y-m-d H:i:s') . '] ' . get_class($error) . ': ' . $error->getMessage()
                 . ' in ' . $error->getFile() . ':' . $error->getLine() . PHP_EOL
-                . $error->getTraceAsString() . PHP_EOL
-        );
+                . $error->getTraceAsString() . PHP_EOL);
     }
     /**
      * Γράφει ένα απλό μήνυμα (π.χ. «η Europeana δεν απάντησε»).

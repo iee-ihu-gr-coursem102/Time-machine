@@ -1,4 +1,5 @@
 <?php
+
 /*
 * PhotoHarvester.php (Υποσύστημα Β)
 *
@@ -14,17 +15,16 @@ class PhotoHarvester
 {
     // πόσα αποτελέσματα ζητάμε σε κάθε σελίδα (η Europeana δίνει μέχρι 100)
     private const PAGE_SIZE = 100;
-    // πόσες σελίδες το πολύ ανά δεκαετία, για να μην κάνουμε άπειρες κλήσεις
+// πόσες σελίδες το πολύ ανά δεκαετία, για να μην κάνουμε άπειρες κλήσεις
     private const MAX_PAGES = 5;
     private EuropeanaClient $europeana;
     private PhotoRepository $photos;
     private ProviderRepository $providers;
     private RelevanceScorer $scorer;
-    // μετρητές για το μήνυμα στο τέλος: πόσα τεκμήρια είδαμε και πόσα κρατήσαμε
+// μετρητές για το μήνυμα στο τέλος: πόσα τεκμήρια είδαμε και πόσα κρατήσαμε
     private int $seen = 0;
     private int $saved = 0;
-    public function __construct(EuropeanaClient $europeana, PhotoRepository $photos, ProviderRepository
-    $providers, RelevanceScorer $scorer)
+    public function __construct(EuropeanaClient $europeana, PhotoRepository $photos, ProviderRepository $providers, RelevanceScorer $scorer)
     {
         $this->europeana = $europeana;
         $this->photos = $photos;

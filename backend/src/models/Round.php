@@ -1,4 +1,5 @@
 <?php
+
 /*
 * Round.php (Υποσύστημα Δ: gameplay)
 *
@@ -10,7 +11,7 @@ class Round
     private int $id;
     private int $number;
     private int $photoId;
-    /**
+/**
      * @param array $row μια γραμμή του πίνακα rounds
      */
     public function __construct(array $row)

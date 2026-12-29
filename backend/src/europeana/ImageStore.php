@@ -1,4 +1,5 @@
 <?php
+
 /*
 * ImageStore.php (Υποσύστημα Β)
 *
@@ -17,11 +18,11 @@ class ImageStore
 {
     // δεν κατεβάζουμε εικόνες πάνω από 8 MB
     private const MAX_BYTES = 8000000;
-    // οι μεγάλες εικόνες μικραίνουν ώστε η μεγαλύτερη πλευρά να είναι 1600 pixels
+// οι μεγάλες εικόνες μικραίνουν ώστε η μεγαλύτερη πλευρά να είναι 1600 pixels
     private const MAX_SIDE = 1600;
     private HttpClient $http;
     private PhotoRepository $photos;
-    // ο φάκελος storage/ (τα tests βάζουν έναν προσωρινό, για να μην πειράξουν τις πραγματικές εικόνες)
+// ο φάκελος storage/ (τα tests βάζουν έναν προσωρινό, για να μην πειράξουν τις πραγματικές εικόνες)
     private string $storage;
     public function __construct(HttpClient $http, PhotoRepository $photos, string $storage)
     {
@@ -39,7 +40,7 @@ class ImageStore
         }
         $jpeg = $this->downloadAsJpeg($photo->imageSourceUrl());
         if ($jpeg === null) {
-            // δεύτερη ευκαιρία: η μικρογραφία μέσω της Europeana
+        // δεύτερη ευκαιρία: η μικρογραφία μέσω της Europeana
             $jpeg = $this->downloadAsJpeg($this->thumbnailUrl($photo->imageSourceUrl()));
         }
         if ($jpeg === null) {
@@ -149,8 +150,6 @@ class ImageStore
      */
     private function thumbnailUrl(string $imageUrl): string
     {
-        return 'https://api.europeana.eu/thumbnail/v2/url.json?size=w400&type=IMAGE&uri=' . urlencode(
-            $imageUrl
-        );
+        return 'https://api.europeana.eu/thumbnail/v2/url.json?size=w400&type=IMAGE&uri=' . urlencode($imageUrl);
     }
 }

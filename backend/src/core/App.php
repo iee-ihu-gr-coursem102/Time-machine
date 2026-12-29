@@ -1,4 +1,5 @@
 <?php
+
 /*
 * App.php
 *
@@ -16,14 +17,8 @@ class App
     private Database $db;
     private Logger $logger;
     private Config $config;
-    public function __construct(
-        Router $router,
-        Session $session,
-        Csrf $csrf,
-        Database $db,
-        Logger $logger,
-        Config $config
-    ) {
+    public function __construct(Router $router, Session $session, Csrf $csrf, Database $db, Logger $logger, Config $config)
+    {
         $this->router = $router;
         $this->session = $session;
         $this->csrf = $csrf;
@@ -39,7 +34,7 @@ class App
             $this->csrf->check($request);
             return $this->router->dispatch($request);
         } catch (ApiError $error) {
-            // Ένα «δικό μας» σφάλμα (401, 404, 422...): ακυρώνουμε ό,τι είχε αλλάξει στη βάση
+        // Ένα «δικό μας» σφάλμα (401, 404, 422...): ακυρώνουμε ό,τι είχε αλλάξει στη βάση
             $this->db->rollBackIfOpen();
             return $error->toResponse();
         } catch (Throwable $error) {

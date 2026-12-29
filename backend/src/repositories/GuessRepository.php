@@ -1,4 +1,5 @@
 <?php
+
 /*
 * GuessRepository.php (Υποσύστημα Δ: gameplay)
 *
@@ -20,11 +21,8 @@ class GuessRepository
     public function add(Round $round, int $userId, ?int $year, ?int $diff, int $points): void
     {
         $now = $this->clock->dateTime();
-        $this->db->run(
-            'INSERT INTO guesses (round_id, user_id, guessed_year, diff, points, created_at, updated_at)
-VALUES (?, ?, ?, ?, ?, ?, ?)',
-            [$round->id(), $userId, $year, $diff, $points, $now, $now]
-        );
+        $this->db->run('INSERT INTO guesses (round_id, user_id, guessed_year, diff, points, created_at, updated_at)
+VALUES (?, ?, ?, ?, ?, ?, ?)', [$round->id(), $userId, $year, $diff, $points, $now, $now]);
     }
     /**
      *Τα id των χρηστών που έχουν απαντήσει στον γύρο.
@@ -45,21 +43,15 @@ VALUES (?, ?, ?, ?, ?, ?, ?)',
      */
     public function resultsWithNames(Round $round): array
     {
-        return $this->db->all(
-            'SELECT g.*, u.name, u.color FROM guesses g
+        return $this->db->all('SELECT g.*, u.name, u.color FROM guesses g
 JOIN users u ON u.id = g.user_id
-WHERE g.round_id = ? ORDER BY g.points DESC, g.id',
-            [$round->id()]
-        );
+WHERE g.round_id = ? ORDER BY g.points DESC, g.id', [$round->id()]);
     }
     /**
      * Μόνο οι πραγματικές απαντήσεις (όχι οι «κενές»), για τα στατιστικά.
      */
     public function realAnswersOf(Round $round): array
     {
-        return $this->db->all(
-            'SELECT * FROM guesses WHERE round_id = ? AND guessed_year IS NOT NULL',
-            [$round->id()]
-        );
+        return $this->db->all('SELECT * FROM guesses WHERE round_id = ? AND guessed_year IS NOT NULL', [$round->id()]);
     }
 }

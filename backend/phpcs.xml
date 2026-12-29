@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<!--
+  phpcs.xml: οι κανόνες μορφοποίησης του κώδικα PHP.
+  Έλεγχος:    composer lint   (ή: vendor/bin/phpcs)
+  Διόρθωση:   composer fix    (ή: vendor/bin/phpcbf, διορθώνει μόνο του ό,τι μπορεί)
+
+  PSR-12: το κοινό πρότυπο μορφοποίησης της PHP (εσοχές, άγκιστρα, κενά...).
+-->
+<ruleset name="Time-machine">
+    <description>Κανόνες κώδικα της Χρονομηχανής</description>
+
+    <!-- ποιους φακέλους ελέγχουμε -->
+    <file>src</file>
+    <file>public</file>
+    <file>scripts</file>
+    <file>tests</file>
+    <arg name="extensions" value="php"/>
+    <arg name="colors"/>
+    <arg value="sp"/>
+
+    <rule ref="PSR12">
+        <!-- δεν χρησιμοποιούμε namespaces: κάθε κλάση έχει μοναδικό όνομα και τη βρίσκει ο autoloader -->
+        <exclude name="PSR1.Classes.ClassDeclaration.MissingNamespace"/>
+        <!-- οι γραμμές μπορούν να είναι λίγο μεγαλύτερες λόγω των ελληνικών σχολίων και του SQL -->
+        <exclude name="Generic.Files.LineLength"/>
+    </rule>
+
+    <!-- τα scripts, το index.php και το start.php απλώς τρέχουν εντολές, δεν ορίζουν κλάσεις -->
+    <rule ref="PSR1.Files.SideEffects">
+        <exclude-pattern>public/*</exclude-pattern>
+        <exclude-pattern>scripts/*</exclude-pattern>
+        <exclude-pattern>src/start.php</exclude-pattern>
+        <exclude-pattern>tests/bootstrap.php</exclude-pattern>
+    </rule>
+
+    <!-- στα tests τα ονόματα των μεθόδων μπορούν να έχουν κάτω παύλες (test_score_is_1000) -->
+    <rule ref="PSR1.Methods.CamelCapsMethodName">
+        <exclude-pattern>tests/*</exclude-pattern>
+    </rule>
+</ruleset>

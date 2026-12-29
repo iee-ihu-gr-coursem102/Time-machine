@@ -1,4 +1,5 @@
 <?php
+
 /*
 * Response.php
 *
@@ -16,11 +17,11 @@ class Response
 {
     private int $status;
     private array $headers;
-    // τα δεδομένα για το JSON (null αν στέλνουμε αρχείο)
+// τα δεδομένα για το JSON (null αν στέλνουμε αρχείο)
     private mixed $data;
-    // η διαδρομή του αρχείου (null αν στέλνουμε JSON)
+// η διαδρομή του αρχείου (null αν στέλνουμε JSON)
     private ?string $filePath;
-    /**
+/**
      * Ο constructor είναι private: απ' έξω φτιάχνουμε απαντήσεις μόνο με τα json() και fromFile().
      */
     private function __construct(int $status, array $headers, mixed $data, ?string $filePath)

@@ -1,4 +1,5 @@
 <?php
+
 /*
 * scripts/sync_concepts.php (Υποσύστημα Β: κατηγορίες, FR-07)
 *

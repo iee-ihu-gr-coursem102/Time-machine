@@ -24,9 +24,19 @@ class Session
 
     private bool $isCli;
 
-    public function __construct()
+    // ο φάκελος όπου η PHP γράφει τα sessions (null = ο φάκελος του server)
+    private ?string $savePath;
+
+    /**
+     * @param string|null $savePath δικός μας φάκελος για τα sessions. Σε server που τον μοιραζόμαστε
+     *                              (users.iee.ihu.gr), οι άλλες εφαρμογές σβήνουν τα sessions του
+     *                              κοινού φακέλου νωρίτερα από ό,τι θέλουμε: με δικό μας φάκελο,
+     *                              τα σβήνει μόνο η δική μας εφαρμογή, μετά από 2 ώρες.
+     */
+    public function __construct(?string $savePath = null)
     {
         $this->isCli = PHP_SAPI === 'cli';
+        $this->savePath = $savePath;
     }
 
     /**
@@ -37,6 +47,12 @@ class Session
         if ($this->isCli) {
             $_SESSION = $_SESSION ?? [];
             return;
+        }
+        if ($this->savePath !== null) {
+            if (!is_dir($this->savePath)) {
+                mkdir($this->savePath, 0777, true);
+            }
+            session_save_path($this->savePath);
         }
         session_name('timemachine_session');
         ini_set('session.gc_maxlifetime', (string) self::LIFETIME_SECONDS);

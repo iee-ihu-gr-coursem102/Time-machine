@@ -1,4 +1,5 @@
 <?php
+
 /*
 * PhotoRepository.php (Υποσύστημα Β: κατάλογος φωτογραφιών)
 *
@@ -20,11 +21,8 @@ class PhotoRepository
      */
     public function find(int $id): ?Photo
     {
-        $row = $this->db->one(
-            'SELECT p.*, pr.name AS provider_name FROM photos p LEFT JOIN providers pr ON pr.id = p.provider_id
-                WHERE p.id = ?',
-            [$id]
-        );
+        $row = $this->db->one('SELECT p.*, pr.name AS provider_name FROM photos p LEFT JOIN providers pr ON pr.id = p.provider_id
+                WHERE p.id = ?', [$id]);
         return $row === null ? null : new Photo($row);
     }
     /**
@@ -43,10 +41,7 @@ class PhotoRepository
      */
     public function ofRound(Game $game, int $number): ?Photo
     {
-        $row = $this->db->one(
-            'SELECT p.* FROM rounds r JOIN photos p ON p.id = r.photo_id WHERE r.game_id = ? AND r.number = ?',
-            [$game->id(), $number]
-        );
+        $row = $this->db->one('SELECT p.* FROM rounds r JOIN photos p ON p.id = r.photo_id WHERE r.game_id = ? AND r.number = ?', [$game->id(), $number]);
         return $row === null ? null : new Photo($row);
     }
 
@@ -71,10 +66,8 @@ class PhotoRepository
      */
     public function randomWithoutImage(int $limit): array
     {
-        return $this->toPhotos($this->db->all(
-            "SELECT * FROM photos WHERE status = 'active' AND image_path IS NULL ORDER BY RAND() LIMIT " .
-                $limit
-        ));
+        return $this->toPhotos($this->db->all("SELECT * FROM photos WHERE status = 'active' AND image_path IS NULL ORDER BY RAND() LIMIT " .
+                $limit));
     }
     /**
      * Η εικόνα δεν κατεβαίνει: η φωτογραφία δεν ξαναμπαίνει σε παιχνίδι.
@@ -89,10 +82,7 @@ class PhotoRepository
      */
     public function exclude(Photo $photo): void
     {
-        $this->db->run(
-            "UPDATE photos SET status = 'excluded', updated_at = ? WHERE id = ?",
-            [$this->clock->dateTime(), $photo->id()]
-        );
+        $this->db->run("UPDATE photos SET status = 'excluded', updated_at = ? WHERE id = ?", [$this->clock->dateTime(), $photo->id()]);
     }
     /**
      * Η κατάσταση μιας φωτογραφίας: active, excluded (από αναφορές) ή broken (δεν κατεβαίνει).
@@ -123,12 +113,9 @@ class PhotoRepository
      */
     public function wasRevealedTo(User $user, Photo $photo): bool
     {
-        $found = $this->db->value(
-            'SELECT COUNT(*) FROM rounds r
+        $found = $this->db->value('SELECT COUNT(*) FROM rounds r
                 JOIN game_players gp ON gp.game_id = r.game_id
-                WHERE r.photo_id = ? AND r.revealed_at IS NOT NULL AND gp.user_id = ?',
-            [$photo->id(), $user->id()]
-        );
+                WHERE r.photo_id = ? AND r.revealed_at IS NOT NULL AND gp.user_id = ?', [$photo->id(), $user->id()]);
         return $found > 0;
     }
     /**
@@ -142,15 +129,12 @@ class PhotoRepository
             $this->clock->dateTime(),
             $this->clock->dateTime()
         ]);
-        $this->db->run(
-            'INSERT INTO photos (europeana_id, title, year, decade, country, rights, europeana_url,
+        $this->db->run('INSERT INTO photos (europeana_id, title, year, decade, country, rights, europeana_url,
      image_source_url,
      provider_id, created_at, updated_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
      ON DUPLICATE KEY UPDATE title = VALUES(title), year = VALUES(year), decade = VALUES(decade),
-     updated_at = VALUES(updated_at)',
-            $values
-        );
+     updated_at = VALUES(updated_at)', $values);
         return (int) $this->db->value('SELECT id FROM photos WHERE europeana_id = ?', [$item->id()]);
     }
 
@@ -160,10 +144,7 @@ class PhotoRepository
      */
     public function linkToCategory(int $photoId, Category $category, int $points): void
     {
-        $this->db->run(
-            'INSERT INTO photo_category (photo_id, category_id, relevance_score) VALUES (?, ?, ?)
-            ON DUPLICATE KEY UPDATE relevance_score = VALUES(relevance_score)',
-            [$photoId, $category->id(), $points]
-        );
+        $this->db->run('INSERT INTO photo_category (photo_id, category_id, relevance_score) VALUES (?, ?, ?)
+            ON DUPLICATE KEY UPDATE relevance_score = VALUES(relevance_score)', [$photoId, $category->id(), $points]);
     }
 }

@@ -1,4 +1,5 @@
 <?php
+
 /*
 * SearchPage.php (Υποσύστημα Β: Europeana)
 *
@@ -11,7 +12,7 @@ class SearchPage
     private int $total;
     private array $items = [];
     private ?string $nextCursor;
-    /**
+/**
      * @param array $json η απάντηση της Europeana, όπως ήρθε (σαν πίνακας)
      */
     public function __construct(array $json)

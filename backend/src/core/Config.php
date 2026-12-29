@@ -1,4 +1,5 @@
 <?php
+
 /*
 * Config.php
 *
@@ -62,7 +63,7 @@ class Config
         $lines = file($envFile, FILE_IGNORE_NEW_LINES);
         foreach ($lines as $line) {
             $line = trim($line);
-            // Κενές γραμμές και σχόλια (#) τις προσπερνάμε
+        // Κενές γραμμές και σχόλια (#) τις προσπερνάμε
             if ($line === '' || str_starts_with($line, '#')) {
                 continue;
             }

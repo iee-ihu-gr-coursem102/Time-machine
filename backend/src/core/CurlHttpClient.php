@@ -1,4 +1,5 @@
 <?php
+
 /*
 * CurlHttpClient.php
 *
@@ -10,8 +11,10 @@ class CurlHttpClient implements HttpClient
     public function get(string $url, int $timeout): ?HttpResult
     {
         $curl = curl_init($url);
-        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true); // να επιστρέψει το σώμα αντί να το τυπώσει
-        curl_setopt($curl, CURLOPT_FOLLOWLOCATION, true); // να ακολουθεί τα redirect
+        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+// να επιστρέψει το σώμα αντί να το τυπώσει
+        curl_setopt($curl, CURLOPT_FOLLOWLOCATION, true);
+// να ακολουθεί τα redirect
         curl_setopt($curl, CURLOPT_MAXREDIRS, 5);
         curl_setopt($curl, CURLOPT_TIMEOUT, $timeout);
         curl_setopt($curl, CURLOPT_USERAGENT, 'Time-machine/1.0 (university project)');

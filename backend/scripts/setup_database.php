@@ -1,4 +1,5 @@
 <?php
+
 /*
 * scripts/setup_database.php
 *

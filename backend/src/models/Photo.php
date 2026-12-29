@@ -1,4 +1,5 @@
 <?php
+
 /*
 * Photo.php (Υποσύστημα Β: κατάλογος φωτογραφιών)
 *
@@ -14,13 +15,13 @@ class Photo
     private string $title;
     private int $year;
     private ?string $country;
-    // το όνομα του φορέα (μουσείου). Υπάρχει μόνο όταν το διαβάσαμε μαζί με τον πίνακα providers.
+// το όνομα του φορέα (μουσείου). Υπάρχει μόνο όταν το διαβάσαμε μαζί με τον πίνακα providers.
     private ?string $providerName;
     private string $europeanaUrl;
     private string $imageSourceUrl;
-    // πού είναι η εικόνα στον δίσκο μας, π.χ. photos/12.jpg (null αν δεν την έχουμε κατεβάσει ακόμα)
+// πού είναι η εικόνα στον δίσκο μας, π.χ. photos/12.jpg (null αν δεν την έχουμε κατεβάσει ακόμα)
     private ?string $imagePath;
-    /**
+/**
      * @param array $row μια γραμμή του πίνακα photos (και, αν υπάρχει, η στήλη provider_name)
      */
     public function __construct(array $row)

@@ -5,6 +5,7 @@ backend/.env
 # Logs και φωτογραφίες: παράγονται στον server (κρατάμε μόνο τα .gitkeep)
 backend/storage/logs/*
 backend/storage/photos/*
+backend/storage/sessions/*
 !backend/storage/**/.gitkeep
 
 # Εξαρτήσεις: τις κατεβάζει ο καθένας με composer / npm

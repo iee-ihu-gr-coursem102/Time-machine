@@ -1,4 +1,5 @@
 <?php
+
 /*
 * Services.php
 *
@@ -62,27 +63,14 @@ class Services
         $this->db = new Database($this->config);
         $this->logger = new Logger($backend . '/storage/logs');
         $this->http = $http ?? new CurlHttpClient();
-        $this->session = new Session();
+        $this->session = new Session($backend . '/storage/sessions');
         $this->buildRepositories();
         $this->buildEuropeana($this->config->get('STORAGE_PATH', $backend . '/storage'));
         $this->buildGame();
         $this->reportService = new ReportService($this->db, $this->reports, $this->photos);
         $this->europeanaSearch = new EuropeanaSearch($this->europeana, $this->categories, $this->providers);
-        $this->packPhotos = new PackPhotoService(
-            $this->db,
-            $this->europeana,
-            $this->photos,
-            $this->providers,
-            $this->packs
-        );
-        $this->seeder = new Seeder(
-            $this->db,
-            $this->config,
-            $this->users,
-            $this->categories,
-            $this->providers,
-            $backend . '/database'
-        );
+        $this->packPhotos = new PackPhotoService($this->db, $this->europeana, $this->photos, $this->providers, $this->packs);
+        $this->seeder = new Seeder($this->db, $this->config, $this->users, $this->categories, $this->providers, $backend . '/database');
     }
     /**
      * Η εφαρμογή, έτοιμη να δεχτεί αιτήματα.
@@ -91,14 +79,7 @@ class Services
     {
         $router = new Router();
         Routes::register($router, $this);
-        return new App(
-            $router,
-            $this->session,
-            new Csrf($this->session),
-            $this->db,
-            $this->logger,
-            $this->config
-        );
+        return new App($router, $this->session, new Csrf($this->session), $this->db, $this->logger, $this->config);
     }
     private function buildRepositories(): void
     {
@@ -135,37 +116,10 @@ class Services
             PackPhotoSource::NAME => new PackPhotoSource($this->db, $this->photos),
         ];
         $this->roundMaker = new RoundMaker($this->rounds, $this->photos, $this->images, $sources);
-        $this->engine = new GameEngine(
-            $this->db,
-            $this->clock,
-            $this->games,
-            $this->players,
-            $this->rounds,
-            $this->guesses,
-            $this->photos,
-            $this->roundMaker,
-            $this->decadeStats,
-            $this->highScores
-        );
+        $this->engine = new GameEngine($this->db, $this->clock, $this->games, $this->players, $this->rounds, $this->guesses, $this->photos, $this->roundMaker, $this->decadeStats, $this->highScores);
         $this->lobby = new Lobby($this->db, $this->games, $this->players, $this->engine);
-        $this->guessService = new GuessService(
-            $this->db,
-            $this->games,
-            $this->rounds,
-            $this->guesses,
-            $this->photos,
-            $this->engine,
-            new ExponentialScoring()
-        );
-        $this->gameView = new GameView(
-            $this->clock,
-            $this->players,
-            $this->rounds,
-            $this->guesses,
-            $this->photos,
-            $this->favorites,
-            $this->highScores
-        );
+        $this->guessService = new GuessService($this->db, $this->games, $this->rounds, $this->guesses, $this->photos, $this->engine, new ExponentialScoring());
+        $this->gameView = new GameView($this->clock, $this->players, $this->rounds, $this->guesses, $this->photos, $this->favorites, $this->highScores);
     }
     /**
      * Ένα νέο όριο προσπαθειών (για τους controllers που το χρειάζονται).
@@ -193,16 +147,7 @@ class Services
     }
     public function gameController(): GameController
     {
-        return new GameController(
-            $this->auth,
-            $this->db,
-            $this->games,
-            $this->players,
-            $this->lobby,
-            $this->engine,
-            $this->guessService,
-            $this->gameView
-        );
+        return new GameController($this->auth, $this->db, $this->games, $this->players, $this->lobby, $this->engine, $this->guessService, $this->gameView);
     }
 
     public function favoriteController(): FavoriteController
@@ -212,13 +157,7 @@ class Services
 
     public function reportController(): ReportController
     {
-        return new ReportController(
-            $this->auth,
-            $this->db,
-            $this->photos,
-            $this->reportService,
-            $this->rateLimiter()
-        );
+        return new ReportController($this->auth, $this->db, $this->photos, $this->reportService, $this->rateLimiter());
     }
 
     public function profileController(): ProfileController
@@ -233,24 +172,12 @@ class Services
 
     public function packPhotoController(): PackPhotoController
     {
-        return new PackPhotoController(
-            $this->auth,
-            $this->db,
-            $this->packs,
-            $this->packPhotos,
-            $this->rateLimiter()
-        );
+        return new PackPhotoController($this->auth, $this->db, $this->packs, $this->packPhotos, $this->rateLimiter());
     }
 
     public function europeanaController(): EuropeanaController
     {
-        return new EuropeanaController(
-            $this->auth,
-            $this->db,
-            $this->europeanaSearch,
-            $this->images,
-            $this->rateLimiter()
-        );
+        return new EuropeanaController($this->auth, $this->db, $this->europeanaSearch, $this->images, $this->rateLimiter());
     }
 
     public function adminUserController(): AdminUserController

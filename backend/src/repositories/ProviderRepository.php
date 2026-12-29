@@ -1,4 +1,5 @@
 <?php
+
 /*
 * ProviderRepository.php (Υποσύστημα Β)
 *
@@ -29,10 +30,7 @@ class ProviderRepository
         $name = mb_substr($name, 0, 255);
         $provider = $this->db->one('SELECT id, trust FROM providers WHERE name = ?', [$name]);
         if ($provider === null) {
-            $this->db->run(
-                'INSERT INTO providers (name, trust, created_at, updated_at) VALUES (?, ?, ?, ?)',
-                [$name, self::NEUTRAL, $this->clock->dateTime(), $this->clock->dateTime()]
-            );
+            $this->db->run('INSERT INTO providers (name, trust, created_at, updated_at) VALUES (?, ?, ?, ?)', [$name, self::NEUTRAL, $this->clock->dateTime(), $this->clock->dateTime()]);
             $provider = $this->db->one('SELECT id, trust FROM providers WHERE name = ?', [$name]);
         }
         return $provider;
@@ -50,10 +48,7 @@ class ProviderRepository
      */
     public function block(string $name): void
     {
-        $this->db->run(
-            'INSERT INTO providers (name, trust, created_at, updated_at) VALUES (?, ?, ?, ?)
-            ON DUPLICATE KEY UPDATE trust = VALUES(trust)',
-            [$name, self::BLOCKED, $this->clock->dateTime(), $this->clock->dateTime()]
-        );
+        $this->db->run('INSERT INTO providers (name, trust, created_at, updated_at) VALUES (?, ?, ?, ?)
+            ON DUPLICATE KEY UPDATE trust = VALUES(trust)', [$name, self::BLOCKED, $this->clock->dateTime(), $this->clock->dateTime()]);
     }
 }

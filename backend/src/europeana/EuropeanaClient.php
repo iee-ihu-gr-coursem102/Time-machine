@@ -1,4 +1,5 @@
 <?php
+
 /*
 * EuropeanaClient.php (Υποσύστημα Β: Europeana)
 *
@@ -12,7 +13,7 @@
 class EuropeanaClient
 {
     private const SEARCH_URL = 'https://api.europeana.eu/record/v2/search.json';
-    // το Entity API: εδώ είναι τα ονόματα των ετικετών (concepts) σε όλες τις γλώσσες
+// το Entity API: εδώ είναι τα ονόματα των ετικετών (concepts) σε όλες τις γλώσσες
     private const CONCEPT_URL = 'https://api.europeana.eu/entity/concept/';
     private HttpClient $http;
     private Config $config;

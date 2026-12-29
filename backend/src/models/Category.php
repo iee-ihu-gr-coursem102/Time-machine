@@ -1,4 +1,5 @@
 <?php
+
 /*
 * Category.php (Υποσύστημα Β)
 *
@@ -12,16 +13,16 @@ class Category
     private string $slug;
     private string $name;
     private ?int $parentId;
-    // λέξεις-κλειδιά που ψάχνουμε στον τίτλο και την περιγραφή
+// λέξεις-κλειδιά που ψάχνουμε στον τίτλο και την περιγραφή
     private array $keywords;
     private int $minScore;
-    // αν είναι true, ζητάμε από την Europeana μόνο φωτογραφίες (όχι π.χ. πίνακες ζωγραφικής)
+// αν είναι true, ζητάμε από την Europeana μόνο φωτογραφίες (όχι π.χ. πίνακες ζωγραφικής)
     private bool $requirePhoto;
-    // οι ετικέτες (concepts) της Europeana που ανήκουν στην κατηγορία, π.χ. [3337, 3225]
+// οι ετικέτες (concepts) της Europeana που ανήκουν στην κατηγορία, π.χ. [3337, 3225]
     private array $conceptIds = [];
-    // πόσες ενεργές φωτογραφίες έχει (μόνο όταν το μετρήσαμε, για τη λίστα των κατηγοριών)
+// πόσες ενεργές φωτογραφίες έχει (μόνο όταν το μετρήσαμε, για τη λίστα των κατηγοριών)
     private int $photoCount;
-    /**
+/**
      * @param array $row μια γραμμή του πίνακα categories (και, αν υπάρχει, η στήλη photo_count)
      */
     public function __construct(array $row)
@@ -30,7 +31,7 @@ class Category
         $this->slug = $row['slug'];
         $this->name = $row['name'];
         $this->parentId = $row['parent_id'] === null ? null : (int) $row['parent_id'];
-        // οι λέξεις-κλειδιά είναι αποθηκευμένες σαν JSON, π.χ. ["tram","bus"]
+// οι λέξεις-κλειδιά είναι αποθηκευμένες σαν JSON, π.χ. ["tram","bus"]
         $this->keywords = json_decode($row['keywords'] ?? '[]', true) ?: [];
         $this->minScore = (int) ($row['min_score'] ?? 0);
         $this->requirePhoto = (bool) ($row['require_photo'] ?? true);

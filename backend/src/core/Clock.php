@@ -1,4 +1,5 @@
 <?php
+
 /*
 * Clock.php
 *
@@ -10,7 +11,7 @@ class Clock
 {
     // πόσα δευτερόλεπτα έχουμε «πάει μπροστά» το ρολόι (μόνο στα tests είναι πάνω από 0)
     private int $offset = 0;
-    /**
+/**
      * Η ώρα τώρα, σε δευτερόλεπτα (timestamp).
      */
     public function now(): int

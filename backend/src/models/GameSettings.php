@@ -1,4 +1,5 @@
 <?php
+
 /*
 * GameSettings.php (Υποσύστημα Γ)
 *
@@ -17,7 +18,7 @@ class GameSettings
     {
         $this->mode = $request->input('mode') === Game::SOLO ? Game::SOLO : Game::MULTI;
         $this->source = $request->input('source');
-        // η κατηγορία μετράει μόνο αν ο χρήστης διάλεξε «κατηγορία» (το ίδιο και το πακέτο)
+    // η κατηγορία μετράει μόνο αν ο χρήστης διάλεξε «κατηγορία» (το ίδιο και το πακέτο)
         $isCategory = $this->source === CategoryPhotoSource::NAME;
         $this->categoryId = $isCategory ? (int) $request->input('category_id') : null;
         $isPack = $this->source === PackPhotoSource::NAME;
