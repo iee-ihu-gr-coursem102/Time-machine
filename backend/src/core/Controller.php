@@ -27,6 +27,17 @@ abstract class Controller
     }
 
     /**
+     * Ο συνδεδεμένος χρήστης, που ΠΡΕΠΕΙ να είναι διαχειριστής.
+     * Αν δεν είναι συνδεδεμένος: 401. Αν είναι, αλλά όχι διαχειριστής: 403.
+     */
+    protected function admin(): User
+    {
+        $user = $this->user();
+        $user->checkIsAdmin();
+        return $user;
+    }
+
+    /**
      * Απάντηση JSON (συντομογραφία, για να μη γράφουμε παντού Response::json).
      */
     protected function json(array $data, int $status = 200): Response

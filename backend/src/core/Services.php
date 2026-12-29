@@ -250,4 +250,9 @@ class Services
             $this->rateLimiter()
         );
     }
+
+    public function adminUserController(): AdminUserController
+    {
+        return new AdminUserController($this->auth, $this->db, $this->users);
+    }
 }

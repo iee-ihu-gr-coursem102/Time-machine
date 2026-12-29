@@ -27,7 +27,13 @@ class Auth
         if (empty($userId)) {
             return null;
         }
-        return $this->users->findById((int) $userId);
+
+        $user = $this->users->findById((int) $userId);
+        // αν ο διαχειριστής απενεργοποίησε τον λογαριασμό, τον θεωρούμε αμέσως αποσυνδεδεμένο
+        if ($user === null || $user->isBanned()) {
+            return null;
+        }
+        return $user;
     }
 
     /**

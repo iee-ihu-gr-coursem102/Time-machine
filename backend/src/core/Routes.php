@@ -76,5 +76,11 @@ class Routes
         $europeana = $services->europeanaController();
         $router->add('GET', '/api/europeana/search', [$europeana, 'search']);
         $router->add('GET', '/api/europeana/thumbnail', [$europeana, 'thumbnail']);
+
+        // ---------------- Διαχείριση χρηστών ----------------
+        $adminUser = $services->adminUserController();
+        $router->add('GET', '/api/admin/users', [$adminUser, 'list']);
+        $router->add('PUT', '/api/admin/users/{user}/role', [$adminUser, 'setRole']);
+        $router->add('PUT', '/api/admin/users/{user}/ban', [$adminUser, 'setBanned']);
     }
 }

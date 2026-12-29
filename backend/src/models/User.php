@@ -64,6 +64,17 @@ class User
     }
 
     /**
+     * Σταματάει με 403 αν ο χρήστης δεν είναι διαχειριστής.
+     * Το καλούν όλα τα endpoints /api/admin/... στην πρώτη τους γραμμή.
+     */
+    public function checkIsAdmin(): void
+    {
+        if (!$this->isAdmin()) {
+            throw new ApiError(403, 'Μόνο ο διαχειριστής μπορεί να το κάνει αυτό.');
+        }
+    }
+
+    /**
      * Είναι σωστός ο κωδικός; Το password_verify τον συγκρίνει με το hash.
      */
     public function checkPassword(string $password): bool
@@ -83,5 +94,15 @@ class User
             'color' => $this->color,
             'role' => $this->role,
         ];
+    }
+
+    /**
+     * Τα στοιχεία που βλέπει ο διαχειριστής στη λίστα χρηστών (και αν είναι απενεργοποιημένος).
+     */
+    public function adminData(): array
+    {
+        $data = $this->publicData();
+        $data['isBanned'] = $this->banned;
+        return $data;
     }
 }

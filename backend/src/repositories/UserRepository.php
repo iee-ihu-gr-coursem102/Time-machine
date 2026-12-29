@@ -98,4 +98,54 @@ class UserRepository
             [$hash, $user->id()]
         );
     }
+
+    /**
+     * Όλοι οι χρήστες για τη σελίδα του διαχειριστή, ταξινομημένοι κατά όνομα.
+     * Αν δοθεί $search, μόνο όσοι έχουν αυτό το κείμενο στο όνομα ή στο email.
+     * Το LIKE ψάχνει «περιέχει»: τα % σημαίνουν «οτιδήποτε πριν και μετά».
+     */
+    public function search(string $search): array
+    {
+        $like = '%' . $search . '%';
+        $rows = $this->db->all(
+            'SELECT * FROM users WHERE name LIKE ? OR email LIKE ? ORDER BY name, id LIMIT 200',
+            [$like, $like]
+        );
+        $users = [];
+        foreach ($rows as $row) {
+            $users[] = new User($row);
+        }
+        return $users;
+    }
+
+    /**
+     * Ο χρήστης με αυτό το id (το id έρχεται από τη διεύθυνση σαν κείμενο). Αν δεν υπάρχει: 404.
+     */
+    public function findOrFail(string $id): User
+    {
+        $user = ctype_digit($id) ? $this->findById((int) $id) : null;
+        if ($user === null) {
+            throw ApiError::notFound();
+        }
+        return $user;
+    }
+
+    /**
+     * Ο διαχειριστής αλλάζει τον ρόλο ενός χρήστη (player ή admin).
+     */
+    public function setRole(User $user, string $role): void
+    {
+        $this->db->run('UPDATE users SET role = ? WHERE id = ?', [$role, $user->id()]);
+    }
+
+    /**
+     * Ο διαχειριστής απενεργοποιεί (true) ή ενεργοποιεί ξανά (false) έναν λογαριασμό.
+     */
+    public function setBanned(User $user, bool $banned): void
+    {
+        $this->db->run(
+            'UPDATE users SET is_banned = ? WHERE id = ?',
+            [$banned ? 1 : 0, $user->id()]
+        );
+    }
 }
