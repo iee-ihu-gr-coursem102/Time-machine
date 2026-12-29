@@ -43,5 +43,11 @@ class Routes
         $router->add('POST', '/api/games/{code}/next', [$game, 'next']);
         $router->add('POST', '/api/games/{code}/guesses', [$game, 'guess']);
         $router->add('POST', '/api/games/{code}/leave', [$game, 'leave']);
+
+        // ---------------- Αγαπημένα, αναφορές, προφίλ ----------------
+        $favorite = $services->favoriteController();
+        $router->add('GET', '/api/me/favorites', [$favorite, 'list']);
+        $router->add('PUT', '/api/photos/{photo}/favorite', [$favorite, 'add']);
+        $router->add('DELETE', '/api/photos/{photo}/favorite', [$favorite, 'remove']);
     }
 }

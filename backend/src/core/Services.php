@@ -117,17 +117,35 @@ class Services
         ];
         $this->roundMaker = new RoundMaker($this->rounds, $this->photos, $this->images, $sources);
         $this->engine = new GameEngine(
-            $this->db, $this->clock, $this->games, $this->players, $this->rounds, $this->guesses,
-            $this->photos, $this->roundMaker, $this->decadeStats, $this->highScores
+            $this->db,
+            $this->clock,
+            $this->games,
+            $this->players,
+            $this->rounds,
+            $this->guesses,
+            $this->photos,
+            $this->roundMaker,
+            $this->decadeStats,
+            $this->highScores
         );
         $this->lobby = new Lobby($this->db, $this->games, $this->players, $this->engine);
         $this->guessService = new GuessService(
-            $this->db, $this->games, $this->rounds, $this->guesses, $this->photos, $this->engine,
+            $this->db,
+            $this->games,
+            $this->rounds,
+            $this->guesses,
+            $this->photos,
+            $this->engine,
             new ExponentialScoring()
         );
         $this->gameView = new GameView(
-            $this->clock, $this->players, $this->rounds, $this->guesses, $this->photos,
-            $this->favorites, $this->highScores
+            $this->clock,
+            $this->players,
+            $this->rounds,
+            $this->guesses,
+            $this->photos,
+            $this->favorites,
+            $this->highScores
         );
     }
     /**
@@ -157,8 +175,18 @@ class Services
     public function gameController(): GameController
     {
         return new GameController(
-            $this->auth, $this->db, $this->games, $this->players, $this->lobby, $this->engine,
-            $this->guessService, $this->gameView
+            $this->auth,
+            $this->db,
+            $this->games,
+            $this->players,
+            $this->lobby,
+            $this->engine,
+            $this->guessService,
+            $this->gameView
         );
+    }
+    public function favoriteController(): FavoriteController
+    {
+        return new FavoriteController($this->auth, $this->photos, $this->favorites);
     }
 }

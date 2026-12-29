@@ -36,7 +36,7 @@ class FavoriteController extends Controller
         $photo = $this->photos->findOrFail($request->param('photo'));
         if (!$this->photos->wasRevealedTo($user, $photo)) {
             $message = 'Δεν έχεις δει ακόμα αυτή τη φωτογραφία σε παιχνίδι.';
-            throw new ApiError(422, $message, ['email' => [$message]]);
+            throw new ApiError(403, $message, ['email' => [$message]]);
         }
         $this->favorites->add($user, $photo);
         return Response::json(['isFavorite' => true]);
