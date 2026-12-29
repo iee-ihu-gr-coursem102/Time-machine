@@ -28,6 +28,17 @@
 | POST | /api/photos/{photo}/reports | `reason, comment` | 201 `{"reported", "excluded"}`, 403, 409, 422 | έτοιμο |
 | PUT | /api/me/profile | `name, color` | `{"user"}` ή 422 | έτοιμο |
 | PUT | /api/me/password | `current_password, password, password_confirmation` | `{"ok": true}` ή 422 | έτοιμο |
+| GET | /api/packs/mine |  | `{"packs": [...]}` | έτοιμο |
+| POST | /api/packs | `title, description, is_public` | 201 `{"pack"}` | έτοιμο |
+| GET | /api/packs/{pack} |  | `{"pack"}` ή 404 | έτοιμο |
+| PUT | /api/packs/{pack} | `title, description, is_public` | `{"pack"}`, 403, 404 | έτοιμο |
+| DELETE | /api/packs/{pack} |  | `{"deleted": true}` | έτοιμο |
+| GET | /api/packs/{pack}/photos |  | `{"photos", "minPhotos"}` | έτοιμο |
+| POST | /api/packs/{pack}/photos | `europeana_id` | 201 `{"photos", "minPhotos"}`, 409, 422, 502 | έτοιμο |
+| DELETE | /api/packs/{pack}/photos/{photo} |  | `{"photos", "minPhotos"}` | έτοιμο |
+| POST | /api/packs/{pack}/photos/{photo}/move | `direction` (`up`/`down`) | `{"photos", "minPhotos"}` | έτοιμο |
+| GET | /api/europeana/search | φίλτρα μετά το `?` (`q`, `category`, `decade`, `country`) | μία σελίδα αποτελεσμάτων, ή 502 | έτοιμο |
+| GET | /api/europeana/thumbnail | `?uri=...` | μικρή εικόνα | έτοιμο |
 
 Ο χρήστης (`user`) είναι πάντα: `{"id", "name", "email", "color", "role"}`. Ποτέ ο κωδικός.
 Εκτός από τα `/api/ping`, `/api/csrf-cookie`, `/api/auth/*`, όλα θέλουν σύνδεση (αλλιώς 401).

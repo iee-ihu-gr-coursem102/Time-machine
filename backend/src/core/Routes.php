@@ -65,5 +65,16 @@ class Routes
         $router->add('GET', '/api/packs/{pack}', [$pack, 'show']);
         $router->add('PUT', '/api/packs/{pack}', [$pack, 'update']);
         $router->add('DELETE', '/api/packs/{pack}', [$pack, 'delete']);
+
+        $packPhoto = $services->packPhotoController();
+        $router->add('GET', '/api/packs/{pack}/photos', [$packPhoto, 'list']);
+        $router->add('POST', '/api/packs/{pack}/photos', [$packPhoto, 'add']);
+        $router->add('DELETE', '/api/packs/{pack}/photos/{photo}', [$packPhoto, 'remove']);
+        $router->add('POST', '/api/packs/{pack}/photos/{photo}/move', [$packPhoto, 'move']);
+
+        // ---------------- Αναζήτηση στην Europeana ----------------
+        $europeana = $services->europeanaController();
+        $router->add('GET', '/api/europeana/search', [$europeana, 'search']);
+        $router->add('GET', '/api/europeana/thumbnail', [$europeana, 'thumbnail']);
     }
 }

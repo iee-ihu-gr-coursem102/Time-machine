@@ -36,6 +36,7 @@ class Services
     public readonly ImageStore $images;
     public readonly PhotoHarvester $harvester;
     public readonly ConceptSync $conceptSync;
+    public readonly EuropeanaSearch $europeanaSearch;
     // ---------------- το παιχνίδι
     public readonly RoundMaker $roundMaker;
     public readonly GameEngine $engine;
@@ -44,6 +45,7 @@ class Services
     public readonly GameView $gameView;
     // ---------------- κατάλογος
     public readonly ReportService $reportService;
+    public readonly PackPhotoService $packPhotos;
     public readonly Seeder $seeder;
     /**
      * @param string $envFile το αρχείο .env
@@ -64,6 +66,14 @@ class Services
         $this->buildEuropeana($this->config->get('STORAGE_PATH', $backend . '/storage'));
         $this->buildGame();
         $this->reportService = new ReportService($this->db, $this->reports, $this->photos);
+        $this->europeanaSearch = new EuropeanaSearch($this->europeana, $this->categories, $this->providers);
+        $this->packPhotos = new PackPhotoService(
+            $this->db,
+            $this->europeana,
+            $this->photos,
+            $this->providers,
+            $this->packs
+        );
         $this->seeder = new Seeder(
             $this->db,
             $this->config,
@@ -217,5 +227,27 @@ class Services
     public function packController(): PackController
     {
         return new PackController($this->auth, $this->db, $this->packs);
+    }
+
+    public function packPhotoController(): PackPhotoController
+    {
+        return new PackPhotoController(
+            $this->auth,
+            $this->db,
+            $this->packs,
+            $this->packPhotos,
+            $this->rateLimiter()
+        );
+    }
+
+    public function europeanaController(): EuropeanaController
+    {
+        return new EuropeanaController(
+            $this->auth,
+            $this->db,
+            $this->europeanaSearch,
+            $this->images,
+            $this->rateLimiter()
+        );
     }
 }
