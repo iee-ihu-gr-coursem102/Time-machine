@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS users (
     UNIQUE KEY users_email_unique (email)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Προσπάθειες σύνδεσης και εγγραφής, για το όριο του RateLimiter (μάθημα 8)
+-- Προσπάθειες σύνδεσης και εγγραφής, για το όριο του RateLimiter
 CREATE TABLE IF NOT EXISTS rate_limits (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     limit_key VARCHAR(100) NOT NULL,             -- π.χ. "login:127.0.0.1"
@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS rate_limits (
     KEY rate_limits_key_index (limit_key)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ---------------- Κατηγορίες (μάθημα 9) ----------------
+-- ---------------- Κατηγορίες  ----------------
 
 -- Θεματικές κατηγορίες (π.χ. «Πόλεις», «Μεταφορές»), με υποκατηγορίες μέσω του parent_id.
 -- Τις γεμίζει το scripts/setup_database.php από το database/data/categories.json.
@@ -64,7 +64,7 @@ CREATE TABLE IF NOT EXISTS category_concepts (
         FOREIGN KEY (category_id) REFERENCES categories (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ---------------- Φωτογραφίες (μάθημα 11) ----------------
+-- ---------------- Φωτογραφίες  ----------------
 -- μουσεία και αρχεία (φορείς). trust: trusted, neutral ή blocked
 CREATE TABLE IF NOT EXISTS providers (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -111,7 +111,7 @@ CREATE TABLE IF NOT EXISTS photo_category (
     CONSTRAINT photo_category_photo_id_foreign 
         FOREIGN KEY (photo_id) REFERENCES photos (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
--- ---------------- Παιχνίδια (μάθημα 14) ----------------
+-- ---------------- Παιχνίδια  ----------------
 CREATE TABLE IF NOT EXISTS packs (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     user_id BIGINT UNSIGNED NOT NULL,
@@ -218,7 +218,7 @@ CREATE TABLE IF NOT EXISTS guesses (
         FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ---------------- Ρεκόρ και στατιστικά (μάθημα 16) ----------------
+-- ---------------- Ρεκόρ και στατιστικά  ----------------
 -- το καλύτερο σκορ στο solo: ένα για κάθε παίκτη και αριθμό γύρων (10 ή 20)
 CREATE TABLE IF NOT EXISTS high_scores (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -254,7 +254,7 @@ CREATE TABLE IF NOT EXISTS user_decade_stats (
         FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ---------------- Αγαπημένα (μάθημα 18) ----------------
+-- ---------------- Αγαπημένα  ----------------
 -- οι φωτογραφίες που κράτησε κάθε παίκτης (το UNIQUE δεν αφήνει να μπει δύο φορές η ίδια)
 CREATE TABLE IF NOT EXISTS favorites (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -268,4 +268,21 @@ CREATE TABLE IF NOT EXISTS favorites (
         FOREIGN KEY (photo_id) REFERENCES photos (id) ON DELETE CASCADE,
     CONSTRAINT favorites_user_id_foreign
         FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------- Αναφορές λάθους  ----------------
+
+CREATE TABLE IF NOT EXISTS reports (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    photo_id BIGINT UNSIGNED NOT NULL,
+    user_id BIGINT UNSIGNED NOT NULL,
+    reason VARCHAR(20) NOT NULL,                 -- wrong_year, wrong_category, broken_image, inappropriate
+    comment VARCHAR(300) NOT NULL DEFAULT '',
+    status VARCHAR(10) NOT NULL DEFAULT 'open',
+    created_at TIMESTAMP NULL DEFAULT NULL,
+    updated_at TIMESTAMP NULL DEFAULT NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY reports_photo_id_user_id_unique (photo_id, user_id),
+    CONSTRAINT reports_photo_id_foreign FOREIGN KEY (photo_id) REFERENCES photos (id) ON DELETE CASCADE,
+    CONSTRAINT reports_user_id_foreign FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -22,6 +22,7 @@ const CLASS_FOLDERS = [
     'core',
     'europeana',
     'game',
+    'catalog',
     'models',
     'repositories',
     'setup',

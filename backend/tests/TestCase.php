@@ -20,9 +20,23 @@ abstract class TestCase extends PHPUnitTestCase
 {
     // όλοι οι πίνακες που αδειάζουμε πριν από κάθε test
     public const TABLES = [
-        'favorites', 'user_decade_stats', 'high_scores', 'guesses', 'rounds', 'game_players',
-        'games', 'pack_photo', 'packs', 'photo_category', 'photos', 'providers',
-        'category_concepts', 'categories', 'rate_limits', 'users',
+        'reports',
+        'favorites',
+        'user_decade_stats',
+        'high_scores',
+        'guesses',
+        'rounds',
+        'game_players',
+        'games',
+        'pack_photo',
+        'packs',
+        'photo_category',
+        'photos',
+        'providers',
+        'category_concepts',
+        'categories',
+        'rate_limits',
+        'users',
     ];
 
     // όλα τα αντικείμενα της εφαρμογής (καινούργια σε κάθε test)
@@ -70,8 +84,14 @@ abstract class TestCase extends PHPUnitTestCase
         $id = $this->db->insert(
             'INSERT INTO photos (europeana_id, title, year, decade, europeana_url, image_source_url)
              VALUES (?, ?, ?, ?, ?, ?)',
-            ['/test/' . uniqid(), "Δοκιμαστική φωτογραφία $year", $year, intdiv($year, 10) * 10,
-                'https://www.europeana.eu/item/test', 'https://images.example.org/photo.jpg']
+            [
+                '/test/' . uniqid(),
+                "Δοκιμαστική φωτογραφία $year",
+                $year,
+                intdiv($year, 10) * 10,
+                'https://www.europeana.eu/item/test',
+                'https://images.example.org/photo.jpg'
+            ]
         );
         return $this->services->photos->find($id);
     }

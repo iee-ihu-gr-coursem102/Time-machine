@@ -49,5 +49,8 @@ class Routes
         $router->add('GET', '/api/me/favorites', [$favorite, 'list']);
         $router->add('PUT', '/api/photos/{photo}/favorite', [$favorite, 'add']);
         $router->add('DELETE', '/api/photos/{photo}/favorite', [$favorite, 'remove']);
+
+        $report = $services->reportController();
+        $router->add('POST', '/api/photos/{photo}/reports', [$report, 'create']);
     }
 }

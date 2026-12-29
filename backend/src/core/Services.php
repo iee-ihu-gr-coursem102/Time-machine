@@ -29,6 +29,7 @@ class Services
     public readonly HighScoreRepository $highScores;
     public readonly DecadeStatsRepository $decadeStats;
     public readonly FavoriteRepository $favorites;
+    public readonly ReportRepository $reports;
     // ---------------- Europeana και εικόνες
     public readonly EuropeanaClient $europeana;
     public readonly ImageStore $images;
@@ -40,6 +41,8 @@ class Services
     public readonly Lobby $lobby;
     public readonly GuessService $guessService;
     public readonly GameView $gameView;
+    // ---------------- κατάλογος
+    public readonly ReportService $reportService;
     public readonly Seeder $seeder;
     /**
      * @param string $envFile το αρχείο .env
@@ -59,6 +62,7 @@ class Services
         $this->buildRepositories();
         $this->buildEuropeana($this->config->get('STORAGE_PATH', $backend . '/storage'));
         $this->buildGame();
+        $this->reportService = new ReportService($this->db, $this->reports, $this->photos);
         $this->seeder = new Seeder(
             $this->db,
             $this->config,
@@ -97,6 +101,7 @@ class Services
         $this->highScores = new HighScoreRepository($this->db, $this->clock);
         $this->decadeStats = new DecadeStatsRepository($this->db, $this->clock, $this->guesses);
         $this->favorites = new FavoriteRepository($this->db, $this->clock);
+        $this->reports = new ReportRepository($this->db, $this->clock);
         $this->auth = new Auth($this->session, $this->users);
     }
     private function buildEuropeana(string $storage): void
@@ -185,8 +190,20 @@ class Services
             $this->gameView
         );
     }
+
     public function favoriteController(): FavoriteController
     {
         return new FavoriteController($this->auth, $this->photos, $this->favorites);
+    }
+
+    public function reportController(): ReportController
+    {
+        return new ReportController(
+            $this->auth,
+            $this->db,
+            $this->photos,
+            $this->reportService,
+            $this->rateLimiter()
+        );
     }
 }
