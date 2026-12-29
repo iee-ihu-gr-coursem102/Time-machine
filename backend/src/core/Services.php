@@ -31,6 +31,7 @@ class Services
     public readonly FavoriteRepository $favorites;
     public readonly ReportRepository $reports;
     public readonly PackRepository $packs;
+    public readonly HistoryRepository $history;
     // ---------------- Europeana και εικόνες
     public readonly EuropeanaClient $europeana;
     public readonly ImageStore $images;
@@ -114,6 +115,7 @@ class Services
         $this->favorites = new FavoriteRepository($this->db, $this->clock);
         $this->reports = new ReportRepository($this->db, $this->clock);
         $this->packs = new PackRepository($this->db, $this->clock);
+        $this->history = new HistoryRepository($this->db);
         $this->auth = new Auth($this->session, $this->users);
     }
     private function buildEuropeana(string $storage): void
@@ -254,5 +256,10 @@ class Services
     public function adminUserController(): AdminUserController
     {
         return new AdminUserController($this->auth, $this->db, $this->users);
+    }
+
+    public function statsController(): StatsController
+    {
+        return new StatsController($this->auth, $this->decadeStats, $this->highScores, $this->history);
     }
 }

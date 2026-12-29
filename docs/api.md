@@ -39,6 +39,11 @@
 | POST | /api/packs/{pack}/photos/{photo}/move | `direction` (`up`/`down`) | `{"photos", "minPhotos"}` | έτοιμο |
 | GET | /api/europeana/search | φίλτρα μετά το `?` (`q`, `category`, `decade`, `country`) | μία σελίδα αποτελεσμάτων, ή 502 | έτοιμο |
 | GET | /api/europeana/thumbnail | `?uri=...` | μικρή εικόνα | έτοιμο |
+| GET | /api/me/stats |  | στατιστικά ανά δεκαετία, ρεκόρ, σύγκριση με τον μέσο όρο | έτοιμο |
+| GET | /api/me/games |  | `{"games": [...]}` τα 30 τελευταία | έτοιμο |
+| GET | /api/admin/users | `?search=...` | `{"users": [...]}` με `isBanned`, ή 403 | έτοιμο |
+| PUT | /api/admin/users/{user}/role | `role` (`player`/`admin`) | `{"user"}`, 403, 409 | έτοιμο |
+| PUT | /api/admin/users/{user}/ban | `banned` (`true`/`false`) | `{"user"}`, 403, 409, 422 | έτοιμο |
 
 Ο χρήστης (`user`) είναι πάντα: `{"id", "name", "email", "color", "role"}`. Ποτέ ο κωδικός.
 Εκτός από τα `/api/ping`, `/api/csrf-cookie`, `/api/auth/*`, όλα θέλουν σύνδεση (αλλιώς 401).

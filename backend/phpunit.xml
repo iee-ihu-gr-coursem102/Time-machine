@@ -21,5 +21,6 @@
     <php>
         <env name="APP_ENV" value="testing" force="true"/>
         <env name="DB_DATABASE" value="timemachine_test" force="true"/>
+        <env name="DEMO_PASSWORD" value="demo-password-for-tests" force="true"/>
     </php>
 </phpunit>

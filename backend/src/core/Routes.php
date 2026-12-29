@@ -76,7 +76,10 @@ class Routes
         $europeana = $services->europeanaController();
         $router->add('GET', '/api/europeana/search', [$europeana, 'search']);
         $router->add('GET', '/api/europeana/thumbnail', [$europeana, 'thumbnail']);
-
+        // ---------------- Στατιστικά και ιστορικό ----------------
+        $stats = $services->statsController();
+        $router->add('GET', '/api/me/stats', [$stats, 'stats']);
+        $router->add('GET', '/api/me/games', [$stats, 'games']);
         // ---------------- Διαχείριση χρηστών ----------------
         $adminUser = $services->adminUserController();
         $router->add('GET', '/api/admin/users', [$adminUser, 'list']);
