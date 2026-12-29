@@ -52,5 +52,9 @@ class Routes
 
         $report = $services->reportController();
         $router->add('POST', '/api/photos/{photo}/reports', [$report, 'create']);
+
+        $profile = $services->profileController();
+        $router->add('PUT', '/api/me/profile', [$profile, 'update']);
+        $router->add('PUT', '/api/me/password', [$profile, 'changePassword']);
     }
 }

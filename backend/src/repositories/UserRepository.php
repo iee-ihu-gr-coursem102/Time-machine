@@ -73,4 +73,29 @@ class UserRepository
             [$name, $email, password_hash($password, PASSWORD_DEFAULT), $color, $role]
         );
     }
+
+    /**
+     * Αλλάζει το όνομα και το χρώμα του χρήστη (από τη σελίδα του προφίλ).
+     * Επιστρέφει τον χρήστη με τα νέα στοιχεία.
+     */
+    public function updateProfile(User $user, string $name, string $color): User
+    {
+        $this->db->run(
+            'UPDATE users SET name = ?, color = ? WHERE id = ?',
+            [$name, $color, $user->id()]
+        );
+        return $this->findById($user->id());
+    }
+
+    /**
+     * Νέος κωδικός. Όπως και στην εγγραφή, αποθηκεύουμε μόνο το hash του.
+     */
+    public function updatePassword(User $user, string $password): void
+    {
+        $hash = password_hash($password, PASSWORD_DEFAULT);
+        $this->db->run(
+            'UPDATE users SET password = ? WHERE id = ?',
+            [$hash, $user->id()]
+        );
+    }
 }

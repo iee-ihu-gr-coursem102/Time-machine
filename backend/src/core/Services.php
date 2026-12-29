@@ -206,4 +206,9 @@ class Services
             $this->rateLimiter()
         );
     }
+
+    public function profileController(): ProfileController
+    {
+        return new ProfileController($this->auth, $this->db, $this->users);
+    }
 }

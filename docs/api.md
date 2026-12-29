@@ -22,6 +22,12 @@
 | POST | /api/games/{code}/next | | η κατάσταση (μόνο ο host) |
 | POST | /api/games/{code}/guesses | `year` | η κατάσταση |
 | POST | /api/games/{code}/leave | | `{"ok": true}` |
+| GET | /api/me/favorites |  | `{"favorites": [...]}` | έτοιμο |
+| PUT | /api/photos/{photo}/favorite |  | `{"isFavorite": true}` ή 403 | έτοιμο |
+| DELETE | /api/photos/{photo}/favorite |  | `{"isFavorite": false}` | έτοιμο |
+| POST | /api/photos/{photo}/reports | `reason, comment` | 201 `{"reported", "excluded"}`, 403, 409, 422 | έτοιμο |
+| PUT | /api/me/profile | `name, color` | `{"user"}` ή 422 | έτοιμο |
+| PUT | /api/me/password | `current_password, password, password_confirmation` | `{"ok": true}` ή 422 | έτοιμο |
 
 Ο χρήστης (`user`) είναι πάντα: `{"id", "name", "email", "color", "role"}`. Ποτέ ο κωδικός.
 Εκτός από τα `/api/ping`, `/api/csrf-cookie`, `/api/auth/*`, όλα θέλουν σύνδεση (αλλιώς 401).
