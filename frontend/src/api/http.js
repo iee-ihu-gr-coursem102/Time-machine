@@ -1,5 +1,7 @@
 import { text } from '../i18n/el';
 
+export const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 export class ApiError extends Error {
   constructor(status, data) {
     super(data.message || text.errors.generic);
@@ -15,7 +17,7 @@ function readCookie(name) {
 
 async function ensureCsrfCookie() {
   if (readCookie('XSRF-TOKEN') === '') {
-    await fetch('/api/csrf-cookie', { credentials: 'include' });
+    await fetch(BASE + '/api/csrf-cookie', { credentials: 'include' });
   }
 }
 
@@ -33,7 +35,7 @@ async function send(method, url, body) {
     if (body !== undefined) {
       options.body = JSON.stringify(body);
     }
-    return await fetch(url, options);
+    return await fetch(BASE + url, options);
   } catch {
     throw new ApiError(0, { message: text.errors.network });
   }
