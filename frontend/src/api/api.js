@@ -1,4 +1,4 @@
-import { request } from './http';
+import { BASE, request } from './http';
 
 export const api = {
   me: () => request('GET', '/api/auth/me'),
@@ -43,4 +43,4 @@ export const api = {
 };
 
 // Proxied via backend so the browser never calls Europeana directly
-export const thumbnailUrl = (imageUrl) => `/api/europeana/thumbnail?uri=${encodeURIComponent(imageUrl)}`;
+export const thumbnailUrl = (imageUrl) => `${BASE}/api/europeana/thumbnail?uri=${encodeURIComponent(imageUrl)}`;
