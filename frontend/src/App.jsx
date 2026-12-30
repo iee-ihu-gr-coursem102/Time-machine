@@ -1,10 +1,18 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './auth/AuthContext';
+import RequireAuth from './auth/RequireAuth';
 import Layout from './components/Layout';
 import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
+import NewGamePage from './pages/NewGamePage';
+import JoinPage from './pages/JoinPage';
 import NotFoundPage from './pages/NotFoundPage';
+
+const PROTECTED_PAGES = [
+  { path: '/play/new', page: <NewGamePage /> },
+  { path: '/join', page: <JoinPage /> },
+];
 
 function AppRoutes() {
   return (
@@ -13,6 +21,9 @@ function AppRoutes() {
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+        {PROTECTED_PAGES.map(({ path, page }) => (
+          <Route key={path} path={path} element={<RequireAuth>{page}</RequireAuth>} />
+        ))}
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
