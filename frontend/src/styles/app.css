@@ -492,9 +492,9 @@ td img { display: block; width: 80px; height: 56px; object-fit: cover; border-ra
 .year-cell { font-family: var(--serif); font-size: 21px; font-weight: 600; color: var(--text); }
 .final-actions { display: flex; gap: 12px; justify-content: center; }
 
-.fav-button { margin-top: 12px; width: 100%; }
+.fav-button { margin-top: 12px; width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .fav-button.is-favorite { border-color: var(--gold); color: var(--gold); background: rgba(168, 121, 47, .08); }
-.fav-button.compact { margin: 0; width: auto; padding: 4px 10px; font-size: 18px; line-height: 1; }
+.fav-button.compact { margin: 0; width: auto; padding: 6px 8px; }
 
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
 textarea { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-small); padding: 10px 12px; min-height: 80px; resize: vertical; }
