@@ -53,6 +53,7 @@ export const text = {
     random: 'Τυχαίες από όλες τις κατηγορίες',
     category: 'Από μία θεματική κατηγορία',
     chooseCategory: 'Κατηγορία',
+    chooseCategoryPlaceholder: 'Επίλεξε κατηγορία…',
     photos: 'φωτογραφίες',
     rounds: 'Γύροι',
     rounds10: '10 γύροι',
