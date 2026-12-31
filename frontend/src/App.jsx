@@ -10,6 +10,7 @@ import JoinPage from './pages/JoinPage';
 import GamePage from './pages/GamePage';
 import ProfilePage from './pages/ProfilePage';
 import StatsPage from './pages/StatsPage';
+import PacksPage from './pages/PacksPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 const PROTECTED_PAGES = [
@@ -18,6 +19,7 @@ const PROTECTED_PAGES = [
   { path: '/g/:code', page: <GamePage /> },
   { path: '/profile', page: <ProfilePage /> },
   { path: '/stats', page: <StatsPage /> },
+  { path: '/packs', page: <PacksPage /> },
 ];
 
 function AppRoutes() {
