@@ -65,13 +65,13 @@ a { color: var(--accent); }
   border-bottom: 1px solid var(--line);
 }
 .brand { font-family: var(--serif); font-size: 23px; font-weight: 600; letter-spacing: .01em; }
-.brand a { color: inherit; text-decoration: none; }
-.brand-mark { color: var(--accent); margin-right: 2px; }
+.brand a { display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; }
+.brand-mark { color: var(--accent); flex: none; transform: translateY(1.5px); }
 
 .nav { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; font-size: 14px; }
-.nav a { color: var(--muted); text-decoration: none; padding: 4px 0; border-bottom: 1px solid transparent; }
-.nav a:hover { color: var(--text); }
-.nav a.active { color: var(--text); border-bottom-color: var(--accent); }
+.nav a:not(.chip) { color: var(--muted); text-decoration: none; padding: 4px 0; border-bottom: 1px solid transparent; }
+.nav a:not(.chip):hover { color: var(--text); }
+.nav a:not(.chip).active { color: var(--text); border-bottom-color: var(--accent); }
 
 main { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 36px 32px; }
 

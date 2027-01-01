@@ -8,7 +8,7 @@ export default function CategorySelect({ categories, value, onChange }) {
     <label className="field">
       {text.newGame.chooseCategory}
       <select value={value} onChange={(event) => onChange(event.target.value)} required>
-        <option value="" disabled>{text.newGame.chooseCategoryPlaceholder}</option>
+        <option value="" disabled hidden>{text.newGame.chooseCategoryPlaceholder}</option>
         {playable.map((category) => (
           <option key={category.id} value={category.id}>{category.name} ({category.photoCount} {text.newGame.photos})</option>
         ))}
