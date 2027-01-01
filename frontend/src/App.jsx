@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './auth/AuthContext';
 import RequireAuth from './auth/RequireAuth';
+import RequireAdmin from './auth/RequireAdmin';
 import Layout from './components/Layout';
 import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
@@ -12,6 +13,7 @@ import ProfilePage from './pages/ProfilePage';
 import StatsPage from './pages/StatsPage';
 import PacksPage from './pages/PacksPage';
 import PackEditPage from './pages/PackEditPage';
+import AdminUsersPage from './pages/AdminUsersPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 const PROTECTED_PAGES = [
@@ -23,6 +25,7 @@ const PROTECTED_PAGES = [
   { path: '/packs', page: <PacksPage /> },
   { path: '/packs/new', page: <PackEditPage /> },
   { path: '/packs/:id/edit', page: <PackEditPage /> },
+  { path: '/admin/users', page: <RequireAdmin><AdminUsersPage /></RequireAdmin> },
 ];
 
 function AppRoutes() {
