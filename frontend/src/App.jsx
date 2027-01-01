@@ -11,6 +11,7 @@ import GamePage from './pages/GamePage';
 import ProfilePage from './pages/ProfilePage';
 import StatsPage from './pages/StatsPage';
 import PacksPage from './pages/PacksPage';
+import PackEditPage from './pages/PackEditPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 const PROTECTED_PAGES = [
@@ -20,6 +21,8 @@ const PROTECTED_PAGES = [
   { path: '/profile', page: <ProfilePage /> },
   { path: '/stats', page: <StatsPage /> },
   { path: '/packs', page: <PacksPage /> },
+  { path: '/packs/new', page: <PackEditPage /> },
+  { path: '/packs/:id/edit', page: <PackEditPage /> },
 ];
 
 function AppRoutes() {
