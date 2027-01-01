@@ -35,6 +35,17 @@ function MenuButton({ open, onToggle }) {
   );
 }
 
+function BrandIcon() {
+  return (
+    <svg className="brand-mark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"
+      fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 2h14M5 22h14" />
+      <path d="M6 2v4a6 6 0 0 0 6 6 6 6 0 0 0 6-6V2" />
+      <path d="M6 22v-4a6 6 0 0 1 6-6 6 6 0 0 1 6 6v4" />
+    </svg>
+  );
+}
+
 export default function TopBar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -43,7 +54,7 @@ export default function TopBar() {
   const handleLogout = () => logout().then(() => navigate('/'));
   return (
     <header className={menuOpen ? 'topbar menu-open' : 'topbar'}>
-      <div className="brand"><Link to="/" onClick={closeMenu}><span className="brand-mark">⧗</span> {text.appName}</Link></div>
+      <div className="brand"><Link to="/" onClick={closeMenu}><BrandIcon /> {text.appName}</Link></div>
       <MenuButton open={menuOpen} onToggle={() => setMenuOpen(!menuOpen)} />
       {user ? <UserMenu user={user} onLogout={handleLogout} onPick={closeMenu} /> : <GuestMenu onPick={closeMenu} />}
     </header>
